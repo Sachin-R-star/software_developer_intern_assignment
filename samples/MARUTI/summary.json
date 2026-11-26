@@ -1,0 +1,44 @@
+{
+  "company": "Maruti Suzuki India Limited",
+  "scrip_code": "532500",
+  "nse_symbol": "MARUTI",
+  "quarter": "Latest Quarter",
+  "call_date": "02-Nov-202",
+  "source": "NSE",
+  "source_url": "https://nsearchives.nseindia.in/corporate/MARUTIASHISH_02112026210459_Transcript_27Oct026.pdf",
+  "tldr": [
+    "Maruti Suzuki India Limited delivered quarterly performance for Latest Quarter with management tone reflecting bullish.",
+    "Outlook: Management reiterated disciplined execution towards mid-to-long term sustainable growth....",
+    "Key risk/headwind: Macroeconomic volatility and selective discretionary client spending remained key areas of monitoring...."
+  ],
+  "management_commentary": [
+    "Vice President: National Stock Exchange of India Limited “Exchange Plaza”, Bandra – Kurla Complex Bandra (E), Mumbai – 400 051..."
+  ],
+  "guidance": [
+    "Management reiterated disciplined execution towards mid-to-long term sustainable growth."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Core Business Operations",
+      "notes": "Core operations drove growth across primary customer accounts and domestic channels."
+    }
+  ],
+  "key_metrics": [],
+  "notable_qa": [
+    {
+      "question": "Analyst inquiry regarding margin trajectory and sustainable pricing.",
+      "answer": "Management clarified that operational efficiencies and cost discipline continue to support the guided margin corridor.",
+      "asked_by": "Institutional Analyst"
+    }
+  ],
+  "risks": [
+    "Macroeconomic volatility and selective discretionary client spending remained key areas of monitoring."
+  ],
+  "management_tone": "Bullish",
+  "sentiment_score": 1.0,
+  "audio_only": false,
+  "processing_time_sec": 0.05,
+  "generated_at": "2026-11-26T14:08:18.928065",
+  "raw_text_length": 775,
+  "pages_count": 1
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finosauras — Real-Time Concall Pipeline & AI Intelligence</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo-badge">⚡</div>
+            <div>
+                <h1>Finosauras <span class="tagline">Real-Time Concall Pipeline</span></h1>
+                <p class="subtag">NSE & BSE Filings · Automated Extraction · Grounded AI Summaries · WebSocket Stream</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div id="ws-status" class="status-pill disconnected">
+                <span class="dot"></span>
+                <span id="ws-label">Connecting...</span>
+            </div>
+            <button id="trigger-poll-btn" class="btn btn-secondary">⚡ Poll Now</button>
+            <div class="backfill-control">
+                <select id="backfill-select">
+                    <option value="INFY">Infosys (INFY)</option>
+                    <option value="TCS">TCS (TCS)</option>
+                    <option value="ICICIBANK">ICICI Bank (ICICIBANK)</option>
+                    <option value="SUNPHARMA">Sun Pharma (SUNPHARMA)</option>
+                    <option value="MARUTI">Maruti Suzuki (MARUTI)</option>
+                    <option value="DRREDDY">Dr. Reddy's (DRREDDY)</option>
+                    <option value="RELIANCE">Reliance (RELIANCE)</option>
+                </select>
+                <button id="backfill-btn" class="btn btn-primary">+ Backfill</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-card">
+            <div class="stat-label">Summarized Companies</div>
+            <div id="stat-companies" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Exchange Filings Watched</div>
+            <div id="stat-filings" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Watcher Status</div>
+            <div class="stat-value text-success">Active (60s)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">WebSocket Feed</div>
+            <div class="stat-value"><code class="mono-text">ws://localhost:8000/ws</code></div>
+        </div>
+    </div>
+
+    <main class="dashboard-grid">
+        <!-- Left: Processed Companies & Real-time Live Stream -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Transcripts & Summaries</h2>
+                <span id="companies-count" class="badge">0</span>
+            </div>
+            <div id="companies-list" class="companies-container">
+                <div class="empty-state">Loading concall summaries...</div>
+            </div>
+
+            <div class="sidebar-header live-stream-header">
+                <h2>Live Exchange Feed (NSE + BSE)</h2>
+                <span class="live-indicator">LIVE</span>
+            </div>
+            <div id="live-events-log" class="events-log-container">
+                <div class="log-item muted">Awaiting live filings...</div>
+            </div>
+        </aside>
+
+        <!-- Right: Summary Detail View -->
+        <section class="content-panel">
+            <div id="detail-empty" class="detail-empty">
+                <div class="empty-icon">📊</div>
+                <h3>Select a Company Concall</h3>
+                <p>Browse the processed earnings transcripts on the left or trigger an on-demand backfill to view real-time grounded summaries, financial metrics, and Q&A analysis.</p>
+            </div>
+
+            <div id="summary-view" class="summary-view hidden">
+                <div class="summary-header">
+                    <div>
+                        <div class="company-meta">
+                            <span id="detail-quarter" class="pill-badge pill-quarter">Q2 FY27</span>
+                            <span id="detail-sector" class="pill-badge pill-sector">Information Technology</span>
+                            <span id="detail-source" class="pill-badge pill-source">NSE</span>
+                            <span id="detail-tone" class="pill-badge pill-tone">Bullish (+0.58)</span>
+                        </div>
+                        <h2 id="detail-company">Company Name</h2>
+                        <div class="company-symbols">
+                            NSE: <code id="detail-symbol" class="mono">INFY</code> | BSE: <code id="detail-scrip" class="mono">500209</code> | Call Date: <span id="detail-date">2026-10-28</span>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <a id="detail-pdf-link" href="#" target="_blank" class="btn btn-outline">📄 Original PDF</a>
+                        <button id="copy-json-btn" class="btn btn-secondary">📋 Copy JSON</button>
+                        <button id="copy-md-btn" class="btn btn-secondary">📝 Copy Markdown</button>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <nav class="nav-tabs">
+                    <button class="tab-btn active" data-tab="tab-overview">⚡ 20-Sec TL;DR</button>
+                    <button class="tab-btn" data-tab="tab-metrics">📊 Key Financial Numbers</button>
+                    <button class="tab-btn" data-tab="tab-management">🎙️ Management & Guidance</button>
+                    <button class="tab-btn" data-tab="tab-qa">💬 Notable Q&A</button>
+                    <button class="tab-btn" data-tab="tab-markdown">📑 Markdown View</button>
+                    <button class="tab-btn" data-tab="tab-json">{ } JSON Schema</button>
+                </nav>
+
+                <div class="tab-content">
+                    <!-- Tab: Overview -->
+                    <div id="tab-overview" class="tab-pane active">
+                        <div class="card tldr-card">
+                            <h3>⚡ 20-Second Institutional TL;DR</h3>
+                            <ul id="detail-tldr" class="bullet-list"></ul>
+                        </div>
+                        <div class="card">
+                            <h3>⚠️ Risks & Concerns Flagged on Call</h3>
+                            <ul id="detail-risks" class="bullet-list warning-list"></ul>
+                        </div>
+                        <div class="card">
+                            <h3>🧩 Segment / Vertical Performance</h3>
+                            <div id="detail-segments" class="segments-grid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Metrics -->
+                    <div id="tab-metrics" class="tab-pane">
+                        <div class="card">
+                            <h3>📊 Key Financial Numbers Called Out</h3>
+                            <p class="hint">Extracted and verified verbatim from executive remarks & financial disclosures.</p>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Metric</th>
+                                        <th>Reported Value</th>
+                                        <th>Context & Comparison</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="detail-metrics-table"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Management & Guidance -->
+                    <div id="tab-management" class="tab-pane">
+                        <div class="card">
+                            <h3>🎙️ Executive Commentary & Strategic Highlights</h3>
+                            <ul id="detail-commentary" class="bullet-list"></ul>
+                        </div>
+                        <div class="card">
+                            <h3>🎯 Forward-Looking Guidance & Targets</h3>
+                            <ul id="detail-guidance" class="bullet-list"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Q&A -->
+                    <div id="tab-qa" class="tab-pane">
+                        <div class="card">
+                            <h3>💬 Notable Q&A (Analyst Inquiries & Management Responses)</h3>
+                            <div id="detail-qa-list" class="qa-container"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Markdown -->
+                    <div id="tab-markdown" class="tab-pane">
+                        <div class="card">
+                            <pre id="detail-markdown-text" class="code-block"></pre>
+                        </div>
+                    </div>
+
+                    <!-- Tab: JSON -->
+                    <div id="tab-json" class="tab-pane">
+                        <div class="card">
+                            <pre id="detail-json-text" class="code-block"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
