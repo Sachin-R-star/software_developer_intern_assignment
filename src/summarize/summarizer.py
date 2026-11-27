@@ -358,18 +358,21 @@ class ConcallSummarizer:
                 return resp.choices[0].message.content
             elif self.provider == "groq" and GROQ_API_KEY:
                 from openai import OpenAI
-                client = OpenAI(base_url="https://api.groq.com/openai/v1", api_key=GROQ_API_KEY)
+                client = OpenAI(base_url="https://api.groq.com/openai/v1", api_key=GROQ_API_KEY, timeout=25.0)
                 # Try high-performing models available on Groq LPUs
-                for groq_model in ["qwen/qwen3.8-27b", "openai/gpt-oss-120b", "llama-3.3-70b-versatile"]:
+                for groq_model in ["qwen/qwen3.8-27b", "openai/gpt-oss-120b"]:
                     try:
                         resp = client.chat.completions.create(
                             model=groq_model,
                             messages=[{"role": "user", "content": prompt}],
                             temperature=0.1,
-                            max_tokens=3500,
+                            max_tokens=2500,
                         )
-                        return resp.choices[0].message.content
+                        if resp and resp.choices:
+                            return resp.choices[0].message.content
                     except Exception as e:
+                        print(f"[ConcallSummarizer] Groq model {groq_model} warning: {e}")
+                        continue
                         continue
         except Exception as e:
             print(f"[ConcallSummarizer] LLM Provider ({self.provider}) error: {e}")
