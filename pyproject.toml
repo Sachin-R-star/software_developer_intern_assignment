@@ -4,6 +4,3 @@ version = "1.0.0"
 description = "Real-time Concall Pipeline for Indian Stock Exchanges (NSE/BSE)"
 readme = "README.md"
 requires-python = ">=3.8"
-
-[tool.vercel]
-entrypoint = "main:app"
