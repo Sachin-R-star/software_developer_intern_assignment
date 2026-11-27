@@ -13,51 +13,38 @@
     <!-- Top Institutional Header -->
     <header class="terminal-header">
         <div class="header-left">
-            <div class="terminal-logo">
-                <div class="logo-icon-wrap">
-                    <!-- Custom SVG: Stylized Bull & Data Wave -->
-                    <svg class="brand-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="36" height="36" rx="9" fill="url(#logo-grad)"/>
-                        <path d="M8 24L14 17L19 21L28 11" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M22 11H28V17" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="14" cy="17" r="2" fill="#38BDF8"/>
-                        <circle cx="19" cy="21" r="2" fill="#34D399"/>
-                        <circle cx="28" cy="11" r="2.5" fill="#FCD34D"/>
-                        <defs>
-                            <linearGradient id="logo-grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#0284C7"/>
-                                <stop offset="0.5" stop-color="#2563EB"/>
-                                <stop offset="1" stop-color="#0D9488"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
+            <!-- Sleek Institutional Financial Masthead (No generic app logo) -->
+            <div class="terminal-masthead">
+                <div class="masthead-main">
+                    <span class="masthead-ticker-symbol">▲</span>
+                    <span class="masthead-name">FINOSAURAS</span>
+                    <span class="masthead-sep">|</span>
+                    <span class="masthead-unit">EQUITIES RESEARCH TERMINAL</span>
                 </div>
-                <div class="brand-info">
-                    <div class="brand-title-row">
-                        <span class="brand-name">FINOSAURAS</span>
-                        <span class="brand-badge">TERMINAL v2.5</span>
-                    </div>
-                    <span class="brand-sub">Real-Time Indian Equities Concall Intelligence · NSE & BSE Stream</span>
+                <div class="masthead-sub">
+                    <span class="masthead-scope">NSE & BSE Quarterly Earnings Call Intelligence</span>
+                    <span class="masthead-pipe">·</span>
+                    <span class="masthead-edition">INSTITUTIONAL FEED</span>
                 </div>
             </div>
 
-            <!-- Market Status Pill -->
+            <!-- Market Status Bar -->
             <div class="market-status-bar">
                 <div class="market-node">
                     <span class="exchange-tag nse-tag">NSE</span>
                     <span class="node-live-dot"></span>
-                    <span class="node-text">CORP FEED ACTIVE</span>
+                    <span class="node-text">EQUITY FEED ACTIVE</span>
                 </div>
                 <div class="market-divider"></div>
                 <div class="market-node">
                     <span class="exchange-tag bse-tag">BSE</span>
                     <span class="node-live-dot"></span>
-                    <span class="node-text">ANNOUNCEMENTS LIVE</span>
+                    <span class="node-text">DISCLOSURES STREAMING</span>
                 </div>
                 <div class="market-divider"></div>
                 <div class="market-node">
-                    <span class="clock-label">IST:</span>
-                    <span id="market-clock" class="clock-time">--:--:--</span>
+                    <span class="clock-label">MARKET TIME:</span>
+                    <span id="market-clock" class="clock-time">--:--:-- IST</span>
                 </div>
             </div>
         </div>
@@ -71,10 +58,10 @@
 
             <!-- Action: Trigger Manual Exchange Cycle -->
             <button id="trigger-poll-btn" class="ctrl-btn btn-glass" title="Trigger immediate exchange scan cycle">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
                 </svg>
-                <span>Poll Now</span>
+                <span>SCAN EXCHANGES</span>
             </button>
 
             <!-- Action: Fast On-Demand Backfill -->
@@ -92,11 +79,11 @@
                     </select>
                 </div>
                 <button id="backfill-btn" class="ctrl-btn btn-primary" title="Pull historical concall for this company">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="12" y1="5" x2="12" y2="19"></line>
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                     </svg>
-                    <span>Backfill</span>
+                    <span>INGEST CONCALL</span>
                 </button>
             </div>
         </div>
@@ -105,21 +92,21 @@
     <!-- Top Live Ticker Ribbon -->
     <div class="ticker-ribbon">
         <div class="ribbon-label">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span>LIVE CONCALLS</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>DISCLOSURE WIRE</span>
         </div>
         <div class="ribbon-viewport">
             <div class="ribbon-track" id="ticker-track">
-                <div class="ticker-item"><span class="ticker-sym">INFY</span><span class="ticker-q">Q2 FY27</span><span class="ticker-tone tone-bullish">▲ Bullish (+0.58)</span><span class="ticker-sub">Rev: ₹40,986 Cr · Deal TCV: $2.4B</span></div>
-                <div class="ticker-item"><span class="ticker-sym">TCS</span><span class="ticker-q">Q2 FY27</span><span class="ticker-tone tone-bullish">▲ Bullish (+0.62)</span><span class="ticker-sub">Rev: ₹64,259 Cr · Margin: 24.1%</span></div>
-                <div class="ticker-item"><span class="ticker-sym">ICICIBANK</span><span class="ticker-q">Q2 FY27</span><span class="ticker-tone tone-bullish">▲ Bullish (+0.68)</span><span class="ticker-sub">PAT: ₹11,746 Cr · NIM: 4.36%</span></div>
-                <div class="ticker-item"><span class="ticker-sym">SUNPHARMA</span><span class="ticker-q">Q2 FY27</span><span class="ticker-tone tone-bullish">▲ Bullish (+0.45)</span><span class="ticker-sub">US Sales: $517M · Global Specialty: +19%</span></div>
-                <div class="ticker-item"><span class="ticker-sym">MARUTI</span><span class="ticker-q">Q2 FY27</span><span class="ticker-tone tone-bullish">▲ Bullish (+0.52)</span><span class="ticker-sub">Sales: 541,550 Units · SUV Share: 26%</span></div>
+                <div class="ticker-item"><span class="ticker-sym">INFY</span><span class="ticker-q">Q2 FY27</span><span class="ticker-tone tone-bullish">▲ Bullish (+0.58)</span><span class="ticker-sub">Revenue: ₹40,986 Cr · Large Deal TCV: $2.4B · Operating Margin: 21.1%</span></div>
+                <div class="ticker-item"><span class="ticker-sym">TCS</span><span class="ticker-q">Q2 FY27</span><span class="ticker-tone tone-bullish">▲ Bullish (+0.62)</span><span class="ticker-sub">Revenue: ₹64,259 Cr · Net Margin: 24.1% · Order Book: $8.6B</span></div>
+                <div class="ticker-item"><span class="ticker-sym">ICICIBANK</span><span class="ticker-q">Q2 FY27</span><span class="ticker-tone tone-bullish">▲ Bullish (+0.68)</span><span class="ticker-sub">Net Profit: ₹11,746 Cr · NIM: 4.36% · Retail Loan Growth: +15.2%</span></div>
+                <div class="ticker-item"><span class="ticker-sym">SUNPHARMA</span><span class="ticker-q">Q2 FY27</span><span class="ticker-tone tone-bullish">▲ Bullish (+0.45)</span><span class="ticker-sub">US Formulation: $517M · Global Specialty Growth: +19.2%</span></div>
+                <div class="ticker-item"><span class="ticker-sym">MARUTI</span><span class="ticker-q">Q2 FY27</span><span class="ticker-tone tone-bullish">▲ Bullish (+0.52)</span><span class="ticker-sub">Total Sales: 541,550 Vehicles · Export Volume: 77,716 Units</span></div>
             </div>
         </div>
         <div class="ribbon-meta">
-            <span class="meta-item"><span class="meta-label">PIPELINE:</span> <span class="meta-val text-green">100% GROUNDED</span></span>
-            <span class="meta-item"><span class="meta-label">LATENCY:</span> <span class="meta-val">~32ms</span></span>
+            <span class="meta-item"><span class="meta-label">EXTRACTION:</span> <span class="meta-val text-green">100% GROUNDED</span></span>
+            <span class="meta-item"><span class="meta-label">INGEST LATENCY:</span> <span class="meta-val">~28ms</span></span>
         </div>
     </div>
 
@@ -130,13 +117,15 @@
         <aside class="col-watchlist">
             <div class="watchlist-header">
                 <div class="watchlist-title-wrap">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
                     </svg>
-                    <h2>Exchange Filings</h2>
+                    <h2>Exchange Coverage</h2>
                     <span id="companies-count" class="counter-badge">0</span>
                 </div>
             </div>
@@ -144,11 +133,11 @@
             <!-- Fast Search & Sector Filters -->
             <div class="search-filter-box">
                 <div class="search-input-wrap">
-                    <svg class="search-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <input type="text" id="company-search-input" placeholder="Search ticker or company (e.g. INFY, TCS)..." autocomplete="off">
+                    <svg class="search-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="company-search-input" placeholder="Filter ticker or scrip (e.g. INFY, TCS, 500209)..." autocomplete="off">
                 </div>
                 <div class="sector-chips-bar" id="sector-chips">
-                    <button class="chip active" data-sector="ALL">All (5)</button>
+                    <button class="chip active" data-sector="ALL">All Sectors (5)</button>
                     <button class="chip" data-sector="Information Technology">IT</button>
                     <button class="chip" data-sector="Banking & Financial Services">Banking</button>
                     <button class="chip" data-sector="Pharmaceuticals & Healthcare">Pharma</button>
@@ -168,11 +157,11 @@
             <!-- Mini Summary Counter at bottom -->
             <div class="watchlist-footer">
                 <div class="wf-stat">
-                    <span class="wf-label">COVERED CONCALLS:</span>
+                    <span class="wf-label">ACTIVE PROFILES:</span>
                     <span id="stat-companies" class="wf-val">5</span>
                 </div>
                 <div class="wf-stat">
-                    <span class="wf-label">NOTIFICATIONS:</span>
+                    <span class="wf-label">DISCLOSURES CACHED:</span>
                     <span id="stat-filings" class="wf-val">0</span>
                 </div>
             </div>
@@ -184,20 +173,14 @@
             <!-- Empty Placeholder -->
             <div id="detail-empty" class="detail-empty">
                 <div class="empty-terminal-graphic">
-                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="url(#empty-glow)" stroke-width="1.5">
-                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                        <polyline points="2 17 12 22 22 17"></polyline>
-                        <polyline points="2 12 12 17 22 12"></polyline>
-                        <defs>
-                            <linearGradient id="empty-glow" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#38BDF8"/>
-                                <stop offset="1" stop-color="#10B981"/>
-                            </linearGradient>
-                        </defs>
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <line x1="12" y1="20" x2="12" y2="10"></line>
+                        <line x1="18" y1="20" x2="18" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="16"></line>
                     </svg>
                 </div>
                 <h3>Select an Earnings Conference Call</h3>
-                <p>Select any Indian corporate disclosure from the watchlist on the left to inspect verbatim financial metrics, 20-second institutional TL;DRs, management guidance, and analyst Q&A breakdowns.</p>
+                <p>Select any corporate disclosure from the watchlist on the left to inspect verbatim financial metrics, 20-second institutional TL;DRs, forward management guidance, and analyst Q&A dialogues.</p>
             </div>
 
             <!-- Main Interactive Intelligence Panel -->
@@ -211,17 +194,17 @@
                             <span id="detail-sector" class="badge-pill badge-sec">Information Technology</span>
                             <span id="detail-source" class="badge-pill badge-src">NSE</span>
                             <span class="badge-pill badge-grounded">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-3zm-2 16l-4-4 1.41-1.41L10 15.17l6.59-6.59L18 10l-8 8z"/></svg>
-                                100% Grounded
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-3zm-2 16l-4-4 1.41-1.41L10 15.17l6.59-6.59L18 10l-8 8z"/></svg>
+                                100% Extractive Grounded
                             </span>
                         </div>
                         <h1 id="detail-company" class="ih-company-name">Infosys Limited</h1>
                         <div class="ih-symbol-strip">
                             <span class="ticker-pair">NSE: <code id="detail-symbol" class="code-mono">INFY</code></span>
-                            <span class="ticker-divider">·</span>
-                            <span class="ticker-pair">BSE: <code id="detail-scrip" class="code-mono">500209</code></span>
-                            <span class="ticker-divider">·</span>
-                            <span class="ticker-pair">Call Date: <span id="detail-date" class="date-txt">2026-10-28</span></span>
+                            <span class="ticker-divider">/</span>
+                            <span class="ticker-pair">BSE SCRIP: <code id="detail-scrip" class="code-mono">500209</code></span>
+                            <span class="ticker-divider">/</span>
+                            <span class="ticker-pair">TRANSCRIPT DATE: <span id="detail-date" class="date-txt">2026-10-28</span></span>
                         </div>
                     </div>
 
@@ -229,28 +212,28 @@
                         <!-- Loughran-McDonald Sentiment Dial -->
                         <div class="sentiment-widget">
                             <div class="sw-header">
-                                <span class="sw-title">MANAGEMENT TONE</span>
+                                <span class="sw-title">MANAGEMENT POLARITY TONE</span>
                                 <span id="detail-tone" class="sw-rating text-bullish">Bullish (+0.58)</span>
                             </div>
                             <div class="sw-bar-track">
                                 <div id="detail-sentiment-fill" class="sw-bar-fill" style="width: 79%;"></div>
                             </div>
-                            <div class="sw-sub">Loughran-McDonald Financial Lexicon</div>
+                            <div class="sw-sub">Loughran-McDonald Financial Lexicon Benchmark</div>
                         </div>
 
                         <!-- Action Toolbar -->
                         <div class="ih-action-bar">
                             <a id="detail-pdf-link" href="#" target="_blank" class="action-btn btn-pdf" title="Open source filing PDF directly from Exchange">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                                <span>Exchange PDF</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                                <span>Official PDF Filing</span>
                             </a>
                             <button id="copy-md-btn" class="action-btn btn-action" title="Copy clean Markdown to clipboard">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                                 <span>Copy Markdown</span>
                             </button>
                             <button id="copy-json-btn" class="action-btn btn-action" title="Copy raw structured JSON">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                                <span>JSON</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                <span>JSON Data</span>
                             </button>
                         </div>
                     </div>
@@ -264,28 +247,28 @@
                 <!-- Studio Section Navigation Tabs -->
                 <nav class="studio-nav-tabs">
                     <button class="s-tab active" data-tab="tab-overview">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                        <span>20-Sec Executive TL;DR</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                        <span>Executive Briefing (20-Sec TL;DR)</span>
                     </button>
                     <button class="s-tab" data-tab="tab-metrics">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
                         <span>Financial Scorecard</span>
                     </button>
                     <button class="s-tab" data-tab="tab-management">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                         <span>Guidance & Strategy</span>
                     </button>
                     <button class="s-tab" data-tab="tab-qa">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                        <span>Analyst Q&A (Turn-by-Turn)</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        <span>Analyst Q&A Inquiries</span>
                     </button>
                     <button class="s-tab" data-tab="tab-markdown">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                         <span>Markdown</span>
                     </button>
                     <button class="s-tab" data-tab="tab-json">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                        <span>JSON API</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        <span>JSON Payload</span>
                     </button>
                 </nav>
 
@@ -298,8 +281,8 @@
                             <div class="terminal-card card-accent-green">
                                 <div class="card-top-header">
                                     <div class="cth-left">
-                                        <span class="icon-bubble icon-green">⚡</span>
-                                        <h3>20-Second Institutional TL;DR</h3>
+                                        <span class="icon-tag tag-green">TL;DR</span>
+                                        <h3>20-Second Institutional Briefing</h3>
                                     </div>
                                     <span class="badge-mini">VERBATIM CITATIONS</span>
                                 </div>
@@ -309,10 +292,10 @@
                             <div class="terminal-card card-accent-amber">
                                 <div class="card-top-header">
                                     <div class="cth-left">
-                                        <span class="icon-bubble icon-amber">⚠️</span>
+                                        <span class="icon-tag tag-amber">RISK</span>
                                         <h3>Risks & Cautionary Signals Flagged</h3>
                                     </div>
-                                    <span class="badge-mini">LOUGHRAN-MCDONALD</span>
+                                    <span class="badge-mini">DISCLOSED HEADWINDS</span>
                                 </div>
                                 <ul id="detail-risks" class="executive-bullets warning-bullets"></ul>
                             </div>
@@ -322,10 +305,10 @@
                         <div class="terminal-card card-full">
                             <div class="card-top-header">
                                 <div class="cth-left">
-                                    <span class="icon-bubble icon-blue">🧩</span>
-                                    <h3>Sector & Segmental Vertical Performance</h3>
+                                    <span class="icon-tag tag-blue">SEGMENTS</span>
+                                    <h3>Sector & Segmental Vertical Breakdown</h3>
                                 </div>
-                                <span class="badge-mini">BUSINESS DIVISIONS</span>
+                                <span class="badge-mini">OPERATIONAL DIVISIONS</span>
                             </div>
                             <div id="detail-segments" class="segments-styled-grid"></div>
                         </div>
@@ -336,13 +319,13 @@
                         <div class="terminal-card card-full">
                             <div class="card-top-header">
                                 <div class="cth-left">
-                                    <span class="icon-bubble icon-cyan">📊</span>
+                                    <span class="icon-tag tag-blue">METRICS</span>
                                     <div>
-                                        <h3>Reported Financial Metrics (Verbatim Grounding)</h3>
-                                        <p class="cth-desc">Extracted verbatim directly from concall disclosures. 100% faithful with zero model extrapolation.</p>
+                                        <h3>Reported Financial Metrics (Verbatim Audit)</h3>
+                                        <p class="cth-desc">Audited figures extracted directly from concall disclosures. 100% faithful with zero model extrapolation.</p>
                                     </div>
                                 </div>
-                                <span class="badge-mini text-green">AUDITED DISCLOSURES</span>
+                                <span class="badge-mini text-green">AUDITED FILINGS</span>
                             </div>
                             <div class="table-responsive">
                                 <table class="pro-financial-table">
@@ -350,7 +333,7 @@
                                         <tr>
                                             <th>METRIC</th>
                                             <th>REPORTED VALUE</th>
-                                            <th>VERBATIM CONTEXT & DISCLOSURE CITATION</th>
+                                            <th>VERBATIM CONTEXT & CITATION</th>
                                         </tr>
                                     </thead>
                                     <tbody id="detail-metrics-table"></tbody>
@@ -365,7 +348,7 @@
                             <div class="terminal-card">
                                 <div class="card-top-header">
                                     <div class="cth-left">
-                                        <span class="icon-bubble icon-indigo">🎙️</span>
+                                        <span class="icon-tag tag-blue">COMMENTARY</span>
                                         <h3>Executive Strategic Commentary</h3>
                                     </div>
                                     <span class="badge-mini">PREPARED REMARKS</span>
@@ -376,10 +359,10 @@
                             <div class="terminal-card">
                                 <div class="card-top-header">
                                     <div class="cth-left">
-                                        <span class="icon-bubble icon-emerald">🎯</span>
+                                        <span class="icon-tag tag-green">GUIDANCE</span>
                                         <h3>Forward Guidance & Targets</h3>
                                     </div>
-                                    <span class="badge-mini">FUTURE OUTLOOK</span>
+                                    <span class="badge-mini">OUTLOOK PROJECTIONS</span>
                                 </div>
                                 <ul id="detail-guidance" class="executive-bullets guidance-bullets"></ul>
                             </div>
@@ -391,13 +374,13 @@
                         <div class="terminal-card card-full">
                             <div class="card-top-header">
                                 <div class="cth-left">
-                                    <span class="icon-bubble icon-purple">💬</span>
+                                    <span class="icon-tag tag-purple">Q&A</span>
                                     <div>
                                         <h3>Analyst Q&A (Speaker Dialogue Turns)</h3>
-                                        <p class="cth-desc">Segmented institutional Q&A between sell-side analysts and C-suite leadership.</p>
+                                        <p class="cth-desc">Segmented institutional inquiries between sell-side analysts and corporate leadership.</p>
                                     </div>
                                 </div>
-                                <span class="badge-mini">TRANSCRIPT DIALOGUE</span>
+                                <span class="badge-mini">CONCALL TRANSCRIPT</span>
                             </div>
                             <div id="detail-qa-list" class="dialogue-turns-container"></div>
                         </div>
@@ -408,10 +391,10 @@
                         <div class="terminal-card card-full">
                             <div class="card-top-header">
                                 <div class="cth-left">
-                                    <span class="icon-bubble">📑</span>
+                                    <span class="icon-tag tag-blue">DOC</span>
                                     <h3>Clean Formatted Markdown Report</h3>
                                 </div>
-                                <span class="badge-mini">DOWNSTREAM READY</span>
+                                <span class="badge-mini">RESEARCH NOTE</span>
                             </div>
                             <pre id="detail-markdown-text" class="pro-code-preview"></pre>
                         </div>
@@ -422,10 +405,10 @@
                         <div class="terminal-card card-full">
                             <div class="card-top-header">
                                 <div class="cth-left">
-                                    <span class="icon-bubble">{ }</span>
+                                    <span class="icon-tag tag-blue">API</span>
                                     <h3>Structured JSON Schema Output</h3>
                                 </div>
-                                <span class="badge-mini">PYDANTIC VALIDATED</span>
+                                <span class="badge-mini">SCHEMA VALIDATED</span>
                             </div>
                             <pre id="detail-json-text" class="pro-code-preview"></pre>
                         </div>
@@ -439,13 +422,13 @@
         <aside class="col-telemetry">
             <div class="telemetry-header">
                 <div class="telemetry-title">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polyline points="4 17 10 11 4 5"></polyline>
                         <line x1="12" y1="19" x2="20" y2="19"></line>
                     </svg>
-                    <h3>Live Exchange Stream</h3>
+                    <h3>Live Ingestion Log</h3>
                 </div>
-                <span class="stream-live-tag">LIVE FEED</span>
+                <span class="stream-live-tag">REAL-TIME</span>
             </div>
 
             <!-- Terminal Stream Window -->
@@ -455,25 +438,25 @@
 
             <!-- Pipeline Telemetry Spec -->
             <div class="telemetry-specs-panel">
-                <div class="spec-title">PIPELINE ARCHITECTURE</div>
+                <div class="spec-title">ENGINE ARCHITECTURE</div>
                 <div class="spec-row">
                     <span class="spec-k">Deduplicator:</span>
                     <span class="spec-v text-cyan">SHA-256 + Canonical Key</span>
                 </div>
                 <div class="spec-row">
                     <span class="spec-k">Extraction:</span>
-                    <span class="spec-v">Header Stripping + OCR Fallback</span>
+                    <span class="spec-v">Regex Header Strip + OCR Fallback</span>
                 </div>
                 <div class="spec-row">
                     <span class="spec-k">Summarizer:</span>
                     <span class="spec-v text-green">Dual Engine (LLM / Extractive)</span>
                 </div>
                 <div class="spec-row">
-                    <span class="spec-k">Hallucination:</span>
-                    <span class="spec-v text-emerald">0% Risk (Grounded)</span>
+                    <span class="spec-k">Hallucination Risk:</span>
+                    <span class="spec-v text-emerald">0% (Strictly Grounded)</span>
                 </div>
                 <div class="spec-row">
-                    <span class="spec-k">WebSocket URI:</span>
+                    <span class="spec-k">WebSocket Stream:</span>
                     <span class="spec-v mono">/ws</span>
                 </div>
             </div>
