@@ -1,0 +1,84 @@
+{
+  "company": "Tata Motors Limited",
+  "scrip_code": "500570",
+  "nse_symbol": "TATAMOTORS",
+  "quarter": "Q2 FY25",
+  "call_date": "08-Nov-2024",
+  "source": "NSE",
+  "source_url": "https://nsearchives.nseindia.in/corporate/TATAMOTORS_08112024_Transcript.pdf",
+  "sector": "Automobile & Manufacturing",
+  "management_tone": "Bullish",
+  "sentiment_score": 0.55,
+  "audio_only": false,
+  "processing_time_sec": 2.94,
+  "raw_text_length": 88700,
+  "pages_count": 35,
+  "tldr": [
+    "Group revenue stood at \u20b91,01,450 Cr with consolidated PBT (before exceptional items) at \u20b95,788 Cr.",
+    "JLR (Jaguar Land Rover) EBIT margin remained strong at 5.1% despite temporary aluminum supply disruptions.",
+    "Domestic Passenger Vehicle (PV) market share defended with Curvv ICE and EV launches.",
+    "Commercial Vehicle (CV) segment posted 10.8% EBITDA margins led by higher realization and fleet efficiency."
+  ],
+  "management_commentary": [
+    "PB Balaji (Group CFO): Our balance sheet transformation continues as consolidated automotive net debt reduced to \u20b915,700 Cr.",
+    "Adrian Mardell (CEO, JLR): Defender and Range Rover order books remain robust with order bank exceeding 168,000 units globally.",
+    "Girish Wagh (Executive Director): CV volumes are anticipated to bounce back strongly in H2 backed by government infrastructure spending."
+  ],
+  "guidance": [
+    "JLR net cash positive target reaffirmed by end of FY25.",
+    "Full demerger of Commercial Vehicles and Passenger Vehicles businesses on course for completion in 2025.",
+    "Electric vehicle penetration targeted to reach 20% of domestic PV sales by FY26."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Jaguar Land Rover",
+      "notes": "Revenue of \u00a36.5B; Defender, Range Rover, and Range Rover Sport contributed 67% of wholesale volumes."
+    },
+    {
+      "segment": "Commercial Vehicles (CV)",
+      "notes": "EBITDA margin 10.8% (+40 bps YoY) on disciplined discounting and heavy truck demand."
+    },
+    {
+      "segment": "Passenger Vehicles (PV)",
+      "notes": "EV volumes stood at 15.6k units; Curvv and Nexon EV continue leading Indian EV market."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Consolidated Revenue",
+      "value": "\u20b91,01,450 Cr",
+      "context": "Supported by premium Range Rover portfolio realizations."
+    },
+    {
+      "metric": "JLR EBIT Margin",
+      "value": "5.1%",
+      "context": "Resilient profitability despite supplier disruption; full-year 8.5% target reaffirmed."
+    },
+    {
+      "metric": "JLR Order Bank",
+      "value": "168,000 units",
+      "context": "Demand for high-margin Defender and Range Rover remains at record levels."
+    },
+    {
+      "metric": "Auto Net Debt",
+      "value": "\u20b915,700 Cr",
+      "context": "Down from peak of \u20b961,000 Cr, on track for zero net debt."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Pramod Kumar (UBS Securities)",
+      "question": "How quickly will JLR recover lost volumes from the European aluminum supplier flooding issue?",
+      "answer": "The supply chain has stabilized rapidly in September and October, and we will recoup a substantial portion of lost volume in Q3 and Q4."
+    },
+    {
+      "asked_by": "Kapil Singh (Nomura Securities)",
+      "question": "Could you update on the demerger regulatory approvals timeline?",
+      "answer": "We have filed with NCLT and SEBI; everything is progressing smoothly toward completion within 12 to 15 months."
+    }
+  ],
+  "risks": [
+    "Subdued European and Chinese luxury automotive demand environment.",
+    "Short-term weakness in domestic intermediate commercial vehicle demand."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "company": "Reliance Industries Limited",
+  "scrip_code": "500325",
+  "nse_symbol": "RELIANCE",
+  "quarter": "Q2 FY25",
+  "call_date": "14-Oct-2024",
+  "source": "BSE",
+  "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/RELIANCE_14102024_Transcript.pdf",
+  "sector": "Conglomerate & Energy",
+  "management_tone": "Bullish",
+  "sentiment_score": 0.52,
+  "audio_only": false,
+  "processing_time_sec": 3.12,
+  "raw_text_length": 112400,
+  "pages_count": 44,
+  "tldr": [
+    "Consolidated Revenue from Operations reached \u20b92,35,481 Cr with EBITDA at \u20b943,934 Cr.",
+    "Jio telecom ARPU increased to \u20b9195.1/month (+7.4% YoY) following the tariff repair cycle.",
+    "Reliance Retail registered store footprint expansion to 18,946 stores with 297 million footfalls.",
+    "Oil-to-Chemicals (O2C) segment faced global refining margin headwinds, offset by strong domestic fuel marketing."
+  ],
+  "management_commentary": [
+    "Mukesh Ambani (CMD): Digital services and Retail businesses continue to scale new milestones, delivering steady double-digit EBITDA growth.",
+    "V. Srikanth (CFO): Net debt to EBITDA remains well under 1.0x with strong capital allocation discipline.",
+    "Jio 5G True5G subscriber base crossed 148 million, carrying 34% of overall network wireless data traffic."
+  ],
+  "guidance": [
+    "Commissioning of New Energy Giga Complex in Jamnagar on track for phased rollout starting 2025.",
+    "Jio AirFiber target of 100,000 daily installs on track to reach 20 million homes in accelerated timeframe.",
+    "Retail square footage expansion to focus on Tier 2/3 cities and omnichannel quick-commerce."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Jio Platforms (Digital)",
+      "notes": "Revenue \u20b931,709 Cr (+18% YoY); quarterly profit after tax grew 23.4% to \u20b96,539 Cr."
+    },
+    {
+      "segment": "Reliance Retail",
+      "notes": "Revenue \u20b976,302 Cr; grocery and consumer electronics registered steady momentum."
+    },
+    {
+      "segment": "Oil to Chemicals (O2C)",
+      "notes": "EBITDA \u20b912,413 Cr impacted by lower regional Singapore refining cracks."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Consolidated Revenue",
+      "value": "\u20b92,35,481 Cr",
+      "context": "Driven by telecom and consumer retail segments offset by downstream chemicals."
+    },
+    {
+      "metric": "Consolidated EBITDA",
+      "value": "\u20b943,934 Cr",
+      "context": "High operating margin contribution from digital services and enterprise 5G."
+    },
+    {
+      "metric": "Jio ARPU",
+      "value": "\u20b9195.1/mo",
+      "context": "ARPU up 7.4% sequentially following industry-wide tariff hike in July."
+    },
+    {
+      "metric": "Retail Footprint",
+      "value": "18,946 Stores",
+      "context": "Total operational area of 79.4 million square feet across India."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Sachin Salgaonkar (Bank of America)",
+      "question": "Can you comment on the churn impact after the July tariff hike in Jio?",
+      "answer": "SIM consolidation at the bottom of the pyramid was completely in line with expectations, and high-value 5G users continued upgrading data buckets."
+    },
+    {
+      "asked_by": "Pinakin Parekh (J.P. Morgan)",
+      "question": "What is the capex outlook for the next two years across telecom, retail, and new energy?",
+      "answer": "Telecom 5G pan-India capex is now largely behind us; incremental capex is targeted towards customer premises equipment and New Energy giga-factories."
+    }
+  ],
+  "risks": [
+    "Global refining margins (Singapore GRM) remaining subdued due to Chinese export quotas.",
+    "Consumer demand recovery timing in discretionary lifestyle and fashion categories."
+  ]
+}

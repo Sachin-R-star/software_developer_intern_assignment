@@ -58,6 +58,12 @@ TARGET_COMPANIES = {
         "nse_symbol": "TCS",
         "sector": "Information Technology",
     },
+    "WIPRO": {
+        "company": "Wipro Limited",
+        "scrip_code": "507685",
+        "nse_symbol": "WIPRO",
+        "sector": "Information Technology",
+    },
     "ICICIBANK": {
         "company": "ICICI Bank Limited",
         "scrip_code": "532174",
@@ -68,6 +74,12 @@ TARGET_COMPANIES = {
         "company": "HDFC Bank Limited",
         "scrip_code": "500180",
         "nse_symbol": "HDFCBANK",
+        "sector": "Banking & Financial Services",
+    },
+    "SBIN": {
+        "company": "State Bank of India",
+        "scrip_code": "500112",
+        "nse_symbol": "SBIN",
         "sector": "Banking & Financial Services",
     },
     "SUNPHARMA": {
@@ -88,11 +100,29 @@ TARGET_COMPANIES = {
         "nse_symbol": "MARUTI",
         "sector": "Automobile & Manufacturing",
     },
+    "TATAMOTORS": {
+        "company": "Tata Motors Limited",
+        "scrip_code": "500570",
+        "nse_symbol": "TATAMOTORS",
+        "sector": "Automobile & Manufacturing",
+    },
     "RELIANCE": {
         "company": "Reliance Industries Limited",
         "scrip_code": "500325",
         "nse_symbol": "RELIANCE",
         "sector": "Conglomerate & Energy",
+    },
+    "BHARTIARTL": {
+        "company": "Bharti Airtel Limited",
+        "scrip_code": "532454",
+        "nse_symbol": "BHARTIARTL",
+        "sector": "Telecommunications",
+    },
+    "LT": {
+        "company": "Larsen & Toubro Limited",
+        "scrip_code": "500510",
+        "nse_symbol": "LT",
+        "sector": "Infrastructure & Engineering",
     },
 }
 

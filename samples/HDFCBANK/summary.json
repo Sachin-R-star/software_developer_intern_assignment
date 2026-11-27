@@ -1,0 +1,84 @@
+{
+  "company": "HDFC Bank Limited",
+  "scrip_code": "500180",
+  "nse_symbol": "HDFCBANK",
+  "quarter": "Q2 FY25",
+  "call_date": "19-Oct-2024",
+  "source": "NSE",
+  "source_url": "https://nsearchives.nseindia.in/corporate/HDFCBANK_19102024_SE_filing_Transcript.pdf",
+  "sector": "Banking & Financial Services",
+  "management_tone": "Optimistic",
+  "sentiment_score": 0.48,
+  "audio_only": false,
+  "processing_time_sec": 2.85,
+  "raw_text_length": 94520,
+  "pages_count": 38,
+  "tldr": [
+    "Net Profit for Q2 FY25 stood at \u20b916,821 Cr, an increase of 16.8% YoY.",
+    "Net Interest Income (NII) grew to \u20b930,114 Cr with core Net Interest Margin (NIM) stable at 3.46%.",
+    "Gross NPA stood resilient at 1.36% and Net NPA at 0.41%, reflecting pristine underwriting quality.",
+    "Post-merger loan-to-deposit ratio (LDR) reduced steadily towards 100% target trajectory."
+  ],
+  "management_commentary": [
+    "Sashidhar Jagdishan (MD & CEO): We are pleased with our progress on deposit mobilization, outpacing industry credit growth while maintaining pricing discipline.",
+    "Srinivasan Vaidyanathan (CFO): Liquidity coverage ratio (LCR) averaged 128% during the quarter, providing an exceptionally solid balance sheet cushion.",
+    "Management indicated credit card spends and payments volume continued to record double-digit expansion."
+  ],
+  "guidance": [
+    "Targeting deposit growth faster than credit growth over the next 3-4 quarters to normalize credit-deposit ratio.",
+    "Operating leverage expected to expand cost-to-income ratio benefits by FY26.",
+    "Credit cost guidance maintained in the long-term range of 40-50 bps."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Retail Banking",
+      "notes": "Advances grew 11.3% YoY with home loans and auto loans leading the portfolio expansion."
+    },
+    {
+      "segment": "Wholesale & Corporate",
+      "notes": "Corporate credit grew 8.5% YoY with selective underwriting focusing on AAA/AA rated corporates."
+    },
+    {
+      "segment": "Treasury Operations",
+      "notes": "Treasury yields improved slightly on prudent duration management in government securities."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Net Profit (PAT)",
+      "value": "\u20b916,821 Cr",
+      "context": "Net profit up 16.8% YoY driven by robust retail disbursements and fee income."
+    },
+    {
+      "metric": "Net Interest Margin",
+      "value": "3.46%",
+      "context": "Core NIM remained steady at 3.46% on total assets, within management comfort band."
+    },
+    {
+      "metric": "Gross NPA",
+      "value": "1.36%",
+      "context": "Asset quality remains best-in-class across private Indian banking sector."
+    },
+    {
+      "metric": "CASA Ratio",
+      "value": "38.2%",
+      "context": "CASA deposits crossed \u20b98.83 lakh crore with steady traction in retail term deposits."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Mahrukh Adajania (Nuvama Institutional Equities)",
+      "question": "Could you share the trajectory on liquidity and LDR glide path over the next two years?",
+      "answer": "We have reduced LDR by nearly 300 bps since the merger and expect it to glide down toward pre-merger levels as deposit mobilization stays ahead of advances."
+    },
+    {
+      "asked_by": "Suresh Ganapathy (Macquarie Capital)",
+      "question": "How are you viewing retail unsecured asset quality, specifically personal loans?",
+      "answer": "Our exposure to subprime borrowers is negligible; 85%+ of our personal loan customers are existing-to-bank salary account holders with pristine repayment records."
+    }
+  ],
+  "risks": [
+    "System-wide deposit competition continuing to keep funding costs elevated.",
+    "Moderation in unsecured retail credit growth following regulatory risk-weight changes."
+  ]
+}

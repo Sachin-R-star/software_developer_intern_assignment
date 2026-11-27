@@ -15,12 +15,17 @@ let searchQuery = "";
 const SECTOR_MAP = {
     "INFY": "Information Technology",
     "TCS": "Information Technology",
+    "WIPRO": "Information Technology",
     "ICICIBANK": "Banking & Financial Services",
     "HDFCBANK": "Banking & Financial Services",
+    "SBIN": "Banking & Financial Services",
     "SUNPHARMA": "Pharmaceuticals & Healthcare",
     "DRREDDY": "Pharmaceuticals & Healthcare",
     "MARUTI": "Automobile & Manufacturing",
-    "RELIANCE": "Diversified / Conglomerate"
+    "TATAMOTORS": "Automobile & Manufacturing",
+    "RELIANCE": "Conglomerate & Energy",
+    "BHARTIARTL": "Telecommunications",
+    "LT": "Infrastructure & Engineering"
 };
 
 function getCompanySector(sum) {
@@ -30,42 +35,54 @@ function getCompanySector(sum) {
     const sym = (sum.nse_symbol || sum.scrip_code || "").toUpperCase();
     if (SECTOR_MAP[sym]) return SECTOR_MAP[sym];
     const name = (sum.company || "").toLowerCase();
-    if (name.includes("technol") || name.includes("infosys") || name.includes("tata consultancy") || name.includes("tcs")) return "Information Technology";
+    if (name.includes("technol") || name.includes("infosys") || name.includes("tata consultancy") || name.includes("wipro") || name.includes("tcs")) return "Information Technology";
     if (name.includes("bank") || name.includes("financial")) return "Banking & Financial Services";
-    if (name.includes("pharma") || name.includes("laborator") || name.includes("health")) return "Pharmaceuticals & Healthcare";
+    if (name.includes("pharma") || name.includes("laborator") || name.includes("health") || name.includes("reddy")) return "Pharmaceuticals & Healthcare";
     if (name.includes("motor") || name.includes("maruti") || name.includes("auto")) return "Automobile & Manufacturing";
+    if (name.includes("reliance") || name.includes("energy") || name.includes("petro")) return "Conglomerate & Energy";
+    if (name.includes("airtel") || name.includes("telecom") || name.includes("bharti")) return "Telecommunications";
+    if (name.includes("toubro") || name.includes("infra") || name.includes("engineer")) return "Infrastructure & Engineering";
     return "General";
 }
 
 function getSectorShortLabel(secName) {
     const s = (secName || "").toLowerCase();
-    if (s.includes("technol") || s.includes("it")) return "IT";
+    if (s.includes("technol") || s.includes("it") || s.includes("wipro") || s.includes("software")) return "IT";
     if (s.includes("bank") || s.includes("financial")) return "Banking";
     if (s.includes("pharma") || s.includes("health")) return "Pharma";
     if (s.includes("auto") || s.includes("motor")) return "Auto";
+    if (s.includes("energy") || s.includes("conglomerate")) return "Energy";
+    if (s.includes("telecom") || s.includes("airtel")) return "Telecom";
+    if (s.includes("infra") || s.includes("engineer")) return "Infra";
     return "Equity";
 }
 
 function updateSectorCounts() {
     const all = Array.from(summariesMap.values());
-    let itCount = 0, bankCount = 0, pharmaCount = 0, autoCount = 0;
+    let itCount = 0, bankCount = 0, pharmaCount = 0, autoCount = 0, energyCount = 0, infraCount = 0;
     all.forEach(s => {
         const sec = getCompanySector(s).toLowerCase();
         if (sec.includes("technol") || sec.includes("it")) itCount++;
         else if (sec.includes("bank") || sec.includes("financial")) bankCount++;
         else if (sec.includes("pharma") || sec.includes("health")) pharmaCount++;
         else if (sec.includes("auto") || sec.includes("motor")) autoCount++;
+        else if (sec.includes("energy") || sec.includes("conglomerate")) energyCount++;
+        else if (sec.includes("telecom") || sec.includes("infra") || sec.includes("engineer")) infraCount++;
     });
     const cAll = document.getElementById("count-all");
     const cIt = document.getElementById("count-it");
     const cBank = document.getElementById("count-banking");
     const cPharma = document.getElementById("count-pharma");
     const cAuto = document.getElementById("count-auto");
+    const cEnergy = document.getElementById("count-energy");
+    const cInfra = document.getElementById("count-infra");
     if (cAll) cAll.innerText = `(${all.length})`;
     if (cIt) cIt.innerText = `(${itCount})`;
     if (cBank) cBank.innerText = `(${bankCount})`;
     if (cPharma) cPharma.innerText = `(${pharmaCount})`;
     if (cAuto) cAuto.innerText = `(${autoCount})`;
+    if (cEnergy) cEnergy.innerText = `(${energyCount})`;
+    if (cInfra) cInfra.innerText = `(${infraCount})`;
 }
 
 // DOM Elements
@@ -389,6 +406,8 @@ function renderCompaniesList() {
             if (filter === "banking") return sec.includes("bank") || sec.includes("financial");
             if (filter === "pharma") return sec.includes("pharma") || sec.includes("health");
             if (filter === "auto") return sec.includes("auto") || sec.includes("motor");
+            if (filter === "energy") return sec.includes("energy") || sec.includes("conglomerate");
+            if (filter === "infra") return sec.includes("infra") || sec.includes("telecom") || sec.includes("engineer");
             return sec.includes(filter);
         });
     }

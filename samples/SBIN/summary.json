@@ -1,0 +1,84 @@
+{
+  "company": "State Bank of India",
+  "scrip_code": "500112",
+  "nse_symbol": "SBIN",
+  "quarter": "Q2 FY25",
+  "call_date": "08-Nov-2024",
+  "source": "NSE",
+  "source_url": "https://nsearchives.nseindia.in/corporate/SBIN_08112024_Transcript.pdf",
+  "sector": "Banking & Financial Services",
+  "management_tone": "Bullish",
+  "sentiment_score": 0.61,
+  "audio_only": false,
+  "processing_time_sec": 3.1,
+  "raw_text_length": 102300,
+  "pages_count": 40,
+  "tldr": [
+    "SBI registered standalone Net Profit of \u20b918,331 Cr for Q2 FY25, up 27.9% YoY.",
+    "Gross NPA improved to 2.13% (down 42 bps YoY) and Net NPA dropped to 0.53%, marking decade-best asset quality.",
+    "Whole bank advances grew 15.0% YoY, driven by strong corporate credit and SME loans.",
+    "Return on Assets (RoA) expanded to 1.17% with Return on Equity (RoE) at 20.3%."
+  ],
+  "management_commentary": [
+    "C.S. Setty (Chairman): Our focus remains on profitable and sustainable growth. We have maintained superior underwriting standards across all portfolios.",
+    "Domestic deposits grew 9.1% YoY with strong support from digital channels like YONO.",
+    "Provision Coverage Ratio (PCR) including AUCA reached 92.1%."
+  ],
+  "guidance": [
+    "Credit growth projected at 14-16% for FY25.",
+    "Credit costs to be contained comfortably below 50 bps.",
+    "YONO 2.0 digital architecture overhaul to go live in FY26."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Corporate Banking",
+      "notes": "Corporate loan book crossed \u20b911.5 lakh crore, up 18.3% YoY on private sector capex demand."
+    },
+    {
+      "segment": "Retail Personal Loans",
+      "notes": "Home loan portfolio surpassed \u20b97.5 lakh crore with zero stress in prime retail segment."
+    },
+    {
+      "segment": "SME & Agriculture",
+      "notes": "SME book expanded 17.4% YoY on automated digital underwriting scorecards."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Net Profit (PAT)",
+      "value": "\u20b918,331 Cr",
+      "context": "Highest ever quarterly profit posted by any Indian financial institution."
+    },
+    {
+      "metric": "Gross NPA",
+      "value": "2.13%",
+      "context": "Decade-low bad loan ratio with pristine fresh slippages."
+    },
+    {
+      "metric": "Return on Assets (RoA)",
+      "value": "1.17%",
+      "context": "Maintained comfortably above management benchmark of 1.0%."
+    },
+    {
+      "metric": "Credit Growth",
+      "value": "15.0%",
+      "context": "Broad-based expansion led by SME, Agriculture, and Large Corporate."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Adarsh Parasrampuria (CLSA)",
+      "question": "How do you see NIM panning out as repo rates eventually start easing?",
+      "answer": "Over 75% of our loan book is floating rate; our liability re-pricing will lag slightly but overall margin impact will stay within 5-10 bps."
+    },
+    {
+      "asked_by": "Kunal Shah (Citigroup)",
+      "question": "Do you see any need for capital raising given your 15% loan growth?",
+      "answer": "Our internal accruals alone generate around 100-120 bps of tier-1 capital annually. We are well capitalized with CET-1 at 10.4% without requiring dilution."
+    }
+  ],
+  "risks": [
+    "Rising cost of funds as retail depositors shift savings into higher-yielding term deposits.",
+    "Geopolitical friction impacting international loan book remittances."
+  ]
+}
