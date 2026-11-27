@@ -18,17 +18,21 @@ class NSEWatcher:
     def __init__(self):
         self.session = requests.Session()
         self.session.headers.update(NSE_HEADERS)
-        self._init_session()
+        self._session_initialized = False
 
     def _init_session(self):
         """Visits NSE homepage to initialize cookies if required."""
+        if self._session_initialized:
+            return
         try:
             self.session.get(self.HOME_URL, timeout=10)
+            self._session_initialized = True
         except Exception:
             pass
 
     def fetch_latest_announcements(self) -> List[FilingItem]:
         """Fetches the latest corporate announcements stream from NSE."""
+        self._init_session()
         try:
             resp = self.session.get(self.ANNOUNCEMENTS_URL, timeout=12)
             if resp.status_code == 403:

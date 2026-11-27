@@ -14,10 +14,10 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException, BackgroundTasks
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse, PlainTextResponse, FileResponse
-from ..config import HOST, PORT, WATCHER_POLL_INTERVAL, WATCHER_ENABLED, TARGET_COMPANIES
-from ..models import WebSocketEventType, WebSocketMessage
-from ..pipeline import pipeline
-from .websocket_manager import ws_manager
+from src.config import HOST, PORT, WATCHER_POLL_INTERVAL, WATCHER_ENABLED, TARGET_COMPANIES
+from src.models import WebSocketEventType, WebSocketMessage
+from src.pipeline import pipeline
+from src.serve.websocket_manager import ws_manager
 
 STATIC_DIR = Path(__file__).parent / "static"
 try:
@@ -68,17 +68,21 @@ app = FastAPI(
 )
 
 # Serve static frontend files
-app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+if STATIC_DIR.exists():
+    app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
 @app.get("/", response_class=HTMLResponse)
 async def serve_dashboard():
     """Serves the minimal real-time web UI."""
     index_file = STATIC_DIR / "index.html"
-    if index_file.exists():
-        with open(index_file, "r", encoding="utf-8") as f:
-            return f.read()
-    return "<h1>Finosauras Concall Pipeline Dashboard</h1><p>UI loading...</p>"
+    try:
+        if index_file.exists():
+            with open(index_file, "r", encoding="utf-8") as f:
+                return f.read()
+    except Exception:
+        pass
+    return "<h1>Finosauras Concall Pipeline Dashboard</h1><p>Active</p><p><a href='/api/status'>Status</a> | <a href='/api/summaries'>Summaries</a></p>"
 
 
 @app.websocket("/ws")

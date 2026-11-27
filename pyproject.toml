@@ -6,4 +6,4 @@ readme = "README.md"
 requires-python = ">=3.8"
 
 [tool.vercel]
-entrypoint = "src.serve.app:app"
+entrypoint = "main:app"
