@@ -1,7 +1,7 @@
 /* ==========================================================================
    FINOSAURAS TERMINAL — INSTITUTIONAL CONCALL INTELLIGENCE UI
    Color Palette: Deep Black / Charcoal · Emerald Green · Crimson Red · Gold Ochre
-   Zero Blue Palette — Pure High-Finance Market Architecture
+   Pure High-Finance Market Architecture — Fully Responsive (Mobile / Tablet / Laptop)
    ========================================================================== */
 
 :root {
@@ -83,7 +83,7 @@ body.terminal-body {
 
 .terminal-header {
     height: 60px;
-    padding: 0 1.5rem;
+    padding: 0 1.25rem;
     background: var(--bg-surface);
     border-bottom: 1px solid var(--border-medium);
     display: flex;
@@ -92,12 +92,13 @@ body.terminal-body {
     position: sticky;
     top: 0;
     z-index: 50;
+    flex-wrap: nowrap;
 }
 
 .header-left, .header-right {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1rem;
 }
 
 /* Institutional Masthead (Clean corporate typography) */
@@ -110,7 +111,7 @@ body.terminal-body {
 .masthead-main {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
 }
 
 .masthead-ticker-symbol {
@@ -131,7 +132,7 @@ body.terminal-body {
 }
 
 .masthead-unit {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     color: var(--fin-gold);
@@ -159,8 +160,8 @@ body.terminal-body {
 .market-status-bar {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.3rem 0.8rem;
+    gap: 0.65rem;
+    padding: 0.3rem 0.75rem;
     background: #06080d;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
@@ -169,8 +170,8 @@ body.terminal-body {
 .market-node {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
-    font-size: 0.7rem;
+    gap: 0.4rem;
+    font-size: 0.68rem;
     font-weight: 600;
     font-family: var(--font-mono);
 }
@@ -240,6 +241,7 @@ body.terminal-body {
     background: #06080d;
     border: 1px solid var(--border-subtle);
     transition: all 0.2s ease;
+    white-space: nowrap;
 }
 
 .status-pill .status-ping {
@@ -281,6 +283,7 @@ body.terminal-body {
     border: none;
     font-family: var(--font-mono);
     letter-spacing: 0.03em;
+    white-space: nowrap;
 }
 
 .btn-glass {
@@ -448,13 +451,63 @@ body.terminal-body {
 .text-gold { color: var(--fin-gold) !important; }
 
 /* ==========================================================================
+   MOBILE SEGMENTED NAV (< 860px)
+   ========================================================================== */
+
+.mobile-view-nav {
+    display: none;
+    height: 42px;
+    background: #080b12;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0 0.5rem;
+    gap: 0.35rem;
+    align-items: center;
+    position: sticky;
+    top: 60px;
+    z-index: 45;
+}
+
+.mvn-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 32px;
+    padding: 0 0.5rem;
+    background: #101520;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.mvn-btn svg {
+    color: var(--text-muted);
+}
+
+.mvn-btn.active {
+    background: #141d2c;
+    border-color: var(--fin-emerald);
+    color: var(--text-pure);
+}
+
+.mvn-btn.active svg {
+    color: var(--fin-emerald);
+}
+
+/* ==========================================================================
    3. 3-COLUMN TERMINAL WORKSPACE
    ========================================================================== */
 
 .terminal-workspace {
     flex: 1;
     display: grid;
-    grid-template-columns: 320px 1fr 320px;
+    grid-template-columns: 310px minmax(0, 1fr) 300px;
     height: calc(100vh - 96px);
     overflow: hidden;
     background: var(--bg-base);
@@ -726,7 +779,7 @@ body.terminal-body {
 /* Empty State */
 .detail-empty {
     margin: auto;
-    padding: 3rem 2rem;
+    padding: 3rem 1.5rem;
     max-width: 480px;
     text-align: center;
 }
@@ -773,7 +826,7 @@ body.terminal-body {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 1.5rem;
+    gap: 1.25rem;
     box-shadow: var(--shadow-card);
 }
 
@@ -835,6 +888,7 @@ body.terminal-body {
     gap: 0.5rem;
     font-size: 0.74rem;
     color: var(--text-secondary);
+    flex-wrap: wrap;
 }
 
 .code-mono {
@@ -915,6 +969,7 @@ body.terminal-body {
     display: flex;
     align-items: center;
     gap: 0.35rem;
+    flex-wrap: wrap;
 }
 
 .action-btn {
@@ -931,6 +986,7 @@ body.terminal-body {
     border: none;
     font-family: var(--font-mono);
     letter-spacing: 0.02em;
+    white-space: nowrap;
 }
 
 .btn-pdf {
@@ -1017,6 +1073,11 @@ body.terminal-body {
     border-bottom: 1px solid var(--border-medium);
     padding-bottom: 0.15rem;
     overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.studio-nav-tabs::-webkit-scrollbar {
+    display: none;
 }
 
 .s-tab {
@@ -1191,7 +1252,7 @@ body.terminal-body {
 /* Segment Grid */
 .segments-styled-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 0.75rem;
 }
 
@@ -1223,6 +1284,7 @@ body.terminal-body {
 /* Financial Table */
 .table-responsive {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .pro-financial-table {
@@ -1230,6 +1292,7 @@ body.terminal-body {
     border-collapse: collapse;
     font-size: 0.78rem;
     text-align: left;
+    min-width: 520px;
 }
 
 .pro-financial-table th {
@@ -1364,7 +1427,7 @@ body.terminal-body {
 
 /* ==========================================================================
    COLUMN 3: LIVE EXCHANGE STREAM & INSPECTOR
-   ========================================================================== */
+   ========================================================================= */
 
 .col-telemetry {
     background: var(--bg-surface);
@@ -1482,36 +1545,246 @@ body.terminal-body {
 }
 
 /* ==========================================================================
-   4. RESPONSIVE QUERIES
+   4. THOROUGH RESPONSIVE BREAKPOINTS (LAPTOP / TABLET / MOBILE)
    ========================================================================== */
 
-@media (max-width: 1280px) {
+/* Laptop Screens (1024px to 1366px, MacBooks / ThinkPads) */
+@media (max-width: 1366px) {
     .terminal-workspace {
-        grid-template-columns: 280px 1fr;
+        grid-template-columns: 270px minmax(0, 1fr) 260px;
+    }
+    .terminal-header {
+        padding: 0 1rem;
+    }
+    .market-status-bar {
+        padding: 0.25rem 0.6rem;
+        gap: 0.5rem;
+    }
+    .market-node {
+        font-size: 0.65rem;
+    }
+    .kpi-metric-strip {
+        gap: 0.5rem;
+    }
+    .kpi-card {
+        padding: 0.65rem 0.75rem;
+    }
+    .kpi-value {
+        font-size: 1.05rem;
+    }
+    .intelligence-header {
+        padding: 1rem 1.15rem;
+    }
+    .ih-company-name {
+        font-size: 1.25rem;
+    }
+}
+
+/* Medium Laptops & Large Tablets Landscape (861px to 1080px) */
+@media (max-width: 1080px) {
+    .terminal-workspace {
+        grid-template-columns: 250px minmax(0, 1fr);
     }
     .col-telemetry {
         display: none;
     }
-}
-
-@media (max-width: 900px) {
-    .terminal-workspace {
-        grid-template-columns: 1fr;
-        height: auto;
-    }
-    .col-watchlist {
-        max-height: 360px;
-    }
     .kpi-metric-strip {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, 1fr);
     }
     .pane-grid-2 {
         grid-template-columns: 1fr;
     }
+}
+
+/* Tablet Portrait & Mobile Screens (<= 860px) */
+@media (max-width: 860px) {
     .terminal-header {
+        height: auto;
+        padding: 0.75rem 1rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.65rem;
+    }
+
+    .header-left {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .header-right {
+        justify-content: space-between;
+        width: 100%;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .market-status-bar {
+        display: none; /* Hidden on compact mobile to save header space */
+    }
+
+    .mobile-view-nav {
+        display: flex;
+        top: 0;
+    }
+
+    .ticker-ribbon {
+        height: 32px;
+    }
+
+    .ribbon-label {
+        padding: 0 0.6rem;
+        font-size: 0.6rem;
+    }
+
+    .ribbon-meta {
+        display: none; /* Saved for scrolling ticker */
+    }
+
+    /* Terminal Workspace becomes single active view */
+    .terminal-workspace {
+        display: flex;
         flex-direction: column;
         height: auto;
-        padding: 0.85rem;
-        gap: 0.65rem;
+        min-height: calc(100vh - 134px);
+    }
+
+    .col-watchlist,
+    .col-intelligence,
+    .col-telemetry {
+        display: none !important;
+        width: 100%;
+        flex: 1;
+        min-height: calc(100vh - 134px);
+    }
+
+    /* The selected view becomes visible */
+    .col-watchlist.mobile-active,
+    .col-intelligence.mobile-active,
+    .col-telemetry.mobile-active {
+        display: flex !important;
+    }
+
+    /* Header Banner Stacking on Mobile */
+    .intelligence-header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .ih-meta-right {
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .sentiment-widget {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .ih-action-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0.35rem;
+        width: 100%;
+    }
+
+    .action-btn {
+        justify-content: center;
+        padding: 0.45rem 0.4rem;
+        font-size: 0.65rem;
+    }
+
+    /* KPI Metrics in 2x2 Grid */
+    .kpi-metric-strip {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+    }
+
+    .kpi-card {
+        padding: 0.65rem 0.75rem;
+    }
+
+    .kpi-value {
+        font-size: 1.05rem;
+    }
+
+    .pane-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-nav-tabs {
+        padding-bottom: 0.25rem;
+    }
+
+    .s-tab {
+        padding: 0.45rem 0.65rem;
+        font-size: 0.7rem;
+    }
+
+    .pro-financial-table {
+        min-width: 480px;
+    }
+}
+
+/* Small Smartphone Screens (<= 480px, iPhone SE, Galaxy S, Pixel) */
+@media (max-width: 480px) {
+    .terminal-header {
+        padding: 0.65rem 0.75rem;
+    }
+
+    .masthead-name {
+        font-size: 0.95rem;
+    }
+
+    .masthead-unit {
+        display: none;
+    }
+
+    .header-right {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+
+    .status-pill {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .backfill-wrapper {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr auto;
+    }
+
+    .ctrl-btn {
+        justify-content: center;
+        height: 36px;
+    }
+
+    .ih-company-name {
+        font-size: 1.2rem;
+    }
+
+    .ih-action-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .kpi-metric-strip {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .kpi-value {
+        font-size: 0.95rem;
+    }
+
+    .segments-styled-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pro-code-preview {
+        font-size: 0.68rem;
+        padding: 0.75rem;
     }
 }

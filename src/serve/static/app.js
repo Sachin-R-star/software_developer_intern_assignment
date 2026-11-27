@@ -99,6 +99,41 @@ document.querySelectorAll(".s-tab").forEach(btn => {
     });
 });
 
+// Mobile Segmented View Switcher (< 860px)
+const mobileViewNav = document.getElementById("mobile-view-nav");
+function setMobileView(viewClass) {
+    if (window.innerWidth > 860) return;
+    const colWatchlist = document.querySelector(".col-watchlist");
+    const colIntelligence = document.querySelector(".col-intelligence");
+    const colTelemetry = document.querySelector(".col-telemetry");
+
+    [colWatchlist, colIntelligence, colTelemetry].forEach(col => {
+        if (col) col.classList.remove("mobile-active");
+    });
+
+    const target = document.querySelector(`.${viewClass}`);
+    if (target) target.classList.add("mobile-active");
+
+    if (mobileViewNav) {
+        mobileViewNav.querySelectorAll(".mvn-btn").forEach(btn => {
+            if (btn.getAttribute("data-view") === viewClass) {
+                btn.classList.add("active");
+            } else {
+                btn.classList.remove("active");
+            }
+        });
+    }
+}
+
+if (mobileViewNav) {
+    mobileViewNav.querySelectorAll(".mvn-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const viewClass = btn.getAttribute("data-view");
+            setMobileView(viewClass);
+        });
+    });
+}
+
 // 4. Sector Filter Chips
 if (sectorChips) {
     sectorChips.querySelectorAll(".chip").forEach(chip => {
@@ -339,7 +374,7 @@ function renderCompaniesList() {
         `;
 
         card.addEventListener("click", () => {
-            selectCompany(sum);
+            selectCompany(sum, true);
         });
 
         companiesList.appendChild(card);
@@ -347,12 +382,16 @@ function renderCompaniesList() {
 }
 
 // 10. Select Company & Render Intelligence Dashboard
-function selectCompany(sum) {
+function selectCompany(sum, userTriggered = false) {
     currentSummary = sum;
     renderCompaniesList(); // Refresh active state
 
     if (detailEmpty) detailEmpty.classList.add("hidden");
     if (summaryView) summaryView.classList.remove("hidden");
+
+    if (userTriggered && window.innerWidth <= 860) {
+        setMobileView("col-intelligence");
+    }
 
     // Populate Headers
     if (detailCompany) detailCompany.innerText = sum.company;

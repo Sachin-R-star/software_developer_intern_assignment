@@ -110,11 +110,27 @@
         </div>
     </div>
 
+    <!-- Mobile Segmented Navigation Bar (Visible on mobile/tablet screens < 860px) -->
+    <nav class="mobile-view-nav" id="mobile-view-nav">
+        <button class="mvn-btn active" data-view="col-watchlist">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+            <span>Filings Watchlist</span>
+        </button>
+        <button class="mvn-btn" data-view="col-intelligence">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span>Concall Studio</span>
+        </button>
+        <button class="mvn-btn" data-view="col-telemetry">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+            <span>Live Stream</span>
+        </button>
+    </nav>
+
     <!-- Main Terminal Workspace (3-Column Layout) -->
     <main class="terminal-workspace">
         
         <!-- COLUMN 1: Watchlist, Search & Filing Stream -->
-        <aside class="col-watchlist">
+        <aside class="col-watchlist mobile-active">
             <div class="watchlist-header">
                 <div class="watchlist-title-wrap">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
