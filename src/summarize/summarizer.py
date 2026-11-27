@@ -332,29 +332,33 @@ class ConcallSummarizer:
         return summary
 
     def _call_llm(self, prompt: str) -> Optional[str]:
-        """Calls configured LLM provider."""
-        if self.provider == "gemini" and GEMINI_API_KEY:
-            import google.generativeai as genai
-            genai.configure(api_key=GEMINI_API_KEY)
-            model = genai.GenerativeModel("gemini-1.5-flash")
-            resp = model.generate_content(prompt)
-            return resp.text
-        elif self.provider == "openai" and OPENAI_API_KEY:
-            from openai import OpenAI
-            client = OpenAI(api_key=OPENAI_API_KEY)
-            resp = client.chat.completions.create(
-                model="gpt-4o-mini",
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0.1,
-            )
-            return resp.choices[0].message.content
-        elif self.provider == "groq" and GROQ_API_KEY:
-            from openai import OpenAI
-            client = OpenAI(base_url="https://api.groq.com/openai/v1", api_key=GROQ_API_KEY)
-            resp = client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0.1,
-            )
-            return resp.choices[0].message.content
+        """Calls configured LLM provider with error handling."""
+        try:
+            if self.provider == "gemini" and GEMINI_API_KEY:
+                import google.generativeai as genai
+                genai.configure(api_key=GEMINI_API_KEY)
+                model = genai.GenerativeModel("gemini-1.5-flash")
+                resp = model.generate_content(prompt)
+                return resp.text
+            elif self.provider == "openai" and OPENAI_API_KEY:
+                from openai import OpenAI
+                client = OpenAI(api_key=OPENAI_API_KEY)
+                resp = client.chat.completions.create(
+                    model="gpt-4o-mini",
+                    messages=[{"role": "user", "content": prompt}],
+                    temperature=0.1,
+                )
+                return resp.choices[0].message.content
+            elif self.provider == "groq" and GROQ_API_KEY:
+                from openai import OpenAI
+                client = OpenAI(base_url="https://api.groq.com/openai/v1", api_key=GROQ_API_KEY)
+                resp = client.chat.completions.create(
+                    model="llama-3.3-70b-versatile",
+                    messages=[{"role": "user", "content": prompt}],
+                    temperature=0.1,
+                )
+                return resp.choices[0].message.content
+        except Exception as e:
+            print(f"[ConcallSummarizer] LLM Provider ({self.provider}) error: {e}")
+            return None
         return None
