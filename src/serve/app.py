@@ -1,4 +1,5 @@
 import asyncio
+import os
 import time
 from pathlib import Path
 from typing import Dict, Any, Optional
@@ -39,9 +40,9 @@ async def background_watcher_loop():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup: Start unattended background watcher
+    # Startup: Start unattended background watcher (skipped in Vercel serverless environment)
     global watcher_task
-    if WATCHER_ENABLED:
+    if WATCHER_ENABLED and not os.getenv("VERCEL"):
         watcher_task = asyncio.create_task(background_watcher_loop())
     yield
     # Shutdown: Cancel background watcher
