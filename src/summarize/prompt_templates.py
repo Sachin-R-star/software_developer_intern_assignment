@@ -9,19 +9,19 @@ Strict Grounding Rules:
 3. Keep exact figures, currency denominations (INR, Cr, Lakh, %, bps), and quarters as stated by management.
 
 Extract the following in JSON:
-{
+{{
   "key_metrics": [
-    {"metric": "Name of metric (e.g. Revenue, EBITDA Margin, Order Book, Volume)", "value": "Exact value as stated", "context": "Context or comparison YoY/QoQ"}
+    {{"metric": "Name of metric (e.g. Revenue, EBITDA Margin, Order Book, Volume)", "value": "Exact value as stated", "context": "Context or comparison YoY/QoQ"}}
   ],
   "guidance": ["Forward looking statement, annual/quarterly target, or capex expectation"],
   "segment_performance": [
-    {"segment": "Name of vertical/business unit", "notes": "Specific commentary or growth rate reported"}
+    {{"segment": "Name of vertical/business unit", "notes": "Specific commentary or growth rate reported"}}
   ],
   "notable_qa": [
-    {"question": "Sharp question asked by analyst", "answer": "Management's direct answer", "asked_by": "Name of analyst or firm if stated, otherwise 'Analyst'"}
+    {{"question": "Sharp question asked by analyst", "answer": "Management's direct answer", "asked_by": "Name of analyst or firm if stated, otherwise 'Analyst'"}}
   ],
   "risks": ["Specific macro, client, wage, raw material, supply chain, or regulatory risk mentioned"]
-}
+}}
 
 Transcript Excerpt:
 \"\"\"
@@ -53,7 +53,7 @@ Requirements:
 8. Absolutely NO hallucination or ungrounded claims.
 
 Return ONLY a valid JSON object matching this exact schema:
-{
+{{
   "company": "{company}",
   "scrip_code": "{scrip_code}",
   "nse_symbol": "{nse_symbol}",
@@ -74,16 +74,16 @@ Return ONLY a valid JSON object matching this exact schema:
     "string"
   ],
   "segment_performance": [
-    {"segment": "string", "notes": "string"}
+    {{"segment": "string", "notes": "string"}}
   ],
   "key_metrics": [
-    {"metric": "string", "value": "string", "context": "string"}
+    {{"metric": "string", "value": "string", "context": "string"}}
   ],
   "notable_qa": [
-    {"question": "string", "answer": "string", "asked_by": "string"}
+    {{"question": "string", "answer": "string", "asked_by": "string"}}
   ],
   "risks": [
     "string"
   ]
-}
+}}
 """

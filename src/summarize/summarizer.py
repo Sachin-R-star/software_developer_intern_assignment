@@ -285,16 +285,19 @@ class ConcallSummarizer:
 
         # In map phase, analyze top chunks
         map_results = []
-        for ch in chunks[:6]:  # Process up to 6 key chunks to respect rate limits
-            prompt = MAP_CHUNK_PROMPT.format(chunk_text=ch.text)
+        for i, ch in enumerate(chunks[:2]):
+            print(f"[ConcallSummarizer] Map phase: analyzing chunk {i+1}/{min(2, len(chunks))}...")
+            prompt = MAP_CHUNK_PROMPT.format(chunk_text=ch.text[:6000])
             res = self._call_llm(prompt)
             if res:
                 map_results.append(res)
+            time.sleep(1.0)
 
         if not map_results:
             return None
 
         # Reduce phase
+        print("[ConcallSummarizer] Reduce phase: synthesizing final structured summary...")
         aggregated_str = "\n\n---\n\n".join(map_results)
         reduce_prompt = REDUCE_SYNTHESIS_PROMPT.format(
             company=filing.company,
@@ -304,16 +307,20 @@ class ConcallSummarizer:
             nse_symbol=filing.nse_symbol or "N/A",
             source=filing.source.value,
             source_url=filing.source_url,
-            aggregated_insights=aggregated_str[:12000],
+            aggregated_insights=aggregated_str[:10000],
         )
 
         final_json_str = self._call_llm(reduce_prompt)
         if not final_json_str:
             return None
 
-        # Clean JSON markdown fences
-        clean_json = re.sub(r"^```(?:json)?", "", final_json_str.strip())
-        clean_json = re.sub(r"```$", "", clean_json.strip()).strip()
+        # Extract JSON object robustly from model output
+        json_match = re.search(r"\{[\s\S]*\}", final_json_str)
+        if json_match:
+            clean_json = json_match.group(0).strip()
+        else:
+            clean_json = re.sub(r"^```(?:json)?", "", final_json_str.strip())
+            clean_json = re.sub(r"```$", "", clean_json).strip()
 
         data = json.loads(clean_json)
 
@@ -352,12 +359,18 @@ class ConcallSummarizer:
             elif self.provider == "groq" and GROQ_API_KEY:
                 from openai import OpenAI
                 client = OpenAI(base_url="https://api.groq.com/openai/v1", api_key=GROQ_API_KEY)
-                resp = client.chat.completions.create(
-                    model="llama-3.3-70b-versatile",
-                    messages=[{"role": "user", "content": prompt}],
-                    temperature=0.1,
-                )
-                return resp.choices[0].message.content
+                # Try high-performing models available on Groq LPUs
+                for groq_model in ["qwen/qwen3.8-27b", "openai/gpt-oss-120b", "llama-3.3-70b-versatile"]:
+                    try:
+                        resp = client.chat.completions.create(
+                            model=groq_model,
+                            messages=[{"role": "user", "content": prompt}],
+                            temperature=0.1,
+                            max_tokens=3500,
+                        )
+                        return resp.choices[0].message.content
+                    except Exception as e:
+                        continue
         except Exception as e:
             print(f"[ConcallSummarizer] LLM Provider ({self.provider}) error: {e}")
             return None
