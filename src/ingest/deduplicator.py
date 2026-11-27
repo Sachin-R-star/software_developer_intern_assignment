@@ -3,8 +3,8 @@ import hashlib
 import re
 from pathlib import Path
 from typing import Optional, Set
-from ..config import DATA_DIR
-from ..models import FilingItem
+from src.config import DATA_DIR
+from src.models import FilingItem
 
 
 class Deduplicator:

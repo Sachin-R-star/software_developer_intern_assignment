@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 from typing import Optional, Dict
 import requests
-from ..config import CACHE_DIR, NSE_HEADERS, BSE_HEADERS
+from src.config import CACHE_DIR, NSE_HEADERS, BSE_HEADERS
 
 
 class ResilientDownloader:

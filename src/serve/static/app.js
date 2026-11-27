@@ -1,29 +1,15 @@
-// Finosauras Real-time Concall Pipeline Frontend Client
+// ==========================================================================
+// FINOSAURAS TERMINAL — FRONTEND CLIENT SCRIPT
+// Real-time Concall Ingestion, Verification & Financial Intelligence
+// ==========================================================================
 
 let socket = null;
 let currentSummary = null;
 let summariesMap = new Map();
 let wsAttempts = 0;
 let pollingInterval = null;
-
-function startHttpPolling() {
-    if (pollingInterval) return;
-    wsStatus.className = "status-pill connected";
-    wsLabel.innerText = "LIVE (HTTP POLLING)";
-    addLog("ℹ️ Operating in serverless mode — live sync active (10s)", "info");
-    pollingInterval = setInterval(async () => {
-        try {
-            const res = await fetch("/api/summaries");
-            if (res.ok) {
-                const list = await res.json();
-                list.forEach(sum => {
-                    summariesMap.set(`${sum.nse_symbol}_${sum.quarter}`, sum);
-                });
-                renderCompaniesList();
-            }
-        } catch (e) {}
-    }, 10000);
-}
+let activeSectorFilter = "ALL";
+let searchQuery = "";
 
 // DOM Elements
 const wsStatus = document.getElementById("ws-status");
@@ -35,6 +21,11 @@ const statFilings = document.getElementById("stat-filings");
 const companiesCount = document.getElementById("companies-count");
 const detailEmpty = document.getElementById("detail-empty");
 const summaryView = document.getElementById("summary-view");
+const marketClock = document.getElementById("market-clock");
+const searchInput = document.getElementById("company-search-input");
+const sectorChips = document.getElementById("sector-chips");
+const kpiMetricStrip = document.getElementById("kpi-metric-strip");
+const sentimentFill = document.getElementById("detail-sentiment-fill");
 
 // Detail DOM elements
 const detailCompany = document.getElementById("detail-company");
@@ -57,11 +48,50 @@ const detailQaList = document.getElementById("detail-qa-list");
 const detailMarkdownText = document.getElementById("detail-markdown-text");
 const detailJsonText = document.getElementById("detail-json-text");
 
-// Tab Switching
-document.querySelectorAll(".tab-btn").forEach(btn => {
+// 1. Live IST Clock
+function updateMarketClock() {
+    try {
+        const now = new Date();
+        const options = { timeZone: "Asia/Kolkata", hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" };
+        if (marketClock) {
+            marketClock.innerText = now.toLocaleTimeString("en-IN", options) + " IST";
+        }
+    } catch (e) {
+        if (marketClock) marketClock.innerText = new Date().toLocaleTimeString() + " IST";
+    }
+}
+setInterval(updateMarketClock, 1000);
+updateMarketClock();
+
+// 2. HTTP Polling Fallback (For Serverless / Vercel)
+function startHttpPolling() {
+    if (pollingInterval) return;
+    if (wsStatus) {
+        wsStatus.className = "status-pill connected";
+    }
+    if (wsLabel) {
+        wsLabel.innerText = "STREAM LIVE (10s)";
+    }
+    addLog("Operating in resilient serverless sync mode (10s cycle)", "info");
+    pollingInterval = setInterval(async () => {
+        try {
+            const res = await fetch("/api/summaries");
+            if (res.ok) {
+                const list = await res.json();
+                list.forEach(sum => {
+                    summariesMap.set(`${sum.nse_symbol}_${sum.quarter}`, sum);
+                });
+                renderCompaniesList();
+            }
+        } catch (e) {}
+    }, 10000);
+}
+
+// 3. Tab Switching
+document.querySelectorAll(".s-tab").forEach(btn => {
     btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".s-tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".s-pane").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
         const tabId = btn.getAttribute("data-tab");
         const pane = document.getElementById(tabId);
@@ -69,154 +99,242 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     });
 });
 
-// Clipboard Actions
-document.getElementById("copy-json-btn").addEventListener("click", () => {
-    if (currentSummary) {
-        navigator.clipboard.writeText(JSON.stringify(currentSummary, null, 2));
-        alert("Summary JSON copied to clipboard!");
-    }
-});
+// 4. Sector Filter Chips
+if (sectorChips) {
+    sectorChips.querySelectorAll(".chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+            sectorChips.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+            chip.classList.add("active");
+            activeSectorFilter = chip.getAttribute("data-sector") || "ALL";
+            renderCompaniesList();
+        });
+    });
+}
 
-document.getElementById("copy-md-btn").addEventListener("click", () => {
-    if (detailMarkdownText) {
-        navigator.clipboard.writeText(detailMarkdownText.innerText);
-        alert("Markdown summary copied to clipboard!");
-    }
-});
+// 5. Search Filtering
+if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+        searchQuery = (e.target.value || "").trim().toLowerCase();
+        renderCompaniesList();
+    });
+}
 
-// Trigger Poll Now
-document.getElementById("trigger-poll-btn").addEventListener("click", async () => {
-    try {
-        addLog("⚡ Triggering manual exchange poll cycle...", "info");
-        await fetch("/api/watcher/trigger", { method: "POST" });
-    } catch (err) {
-        console.error("Poll error:", err);
-    }
-});
+// 6. Action Buttons
+const copyJsonBtn = document.getElementById("copy-json-btn");
+if (copyJsonBtn) {
+    copyJsonBtn.addEventListener("click", () => {
+        if (currentSummary) {
+            navigator.clipboard.writeText(JSON.stringify(currentSummary, null, 2));
+            showToast("Structured JSON schema copied to clipboard!");
+        }
+    });
+}
 
-// Trigger Backfill
-document.getElementById("backfill-btn").addEventListener("click", async () => {
-    const symbol = document.getElementById("backfill-select").value;
-    try {
-        addLog(`⏳ Triggered on-demand backfill for ${symbol}...`, "info");
-        await fetch(`/api/backfill/${symbol}`, { method: "POST" });
-    } catch (err) {
-        console.error("Backfill error:", err);
-    }
-});
+const copyMdBtn = document.getElementById("copy-md-btn");
+if (copyMdBtn) {
+    copyMdBtn.addEventListener("click", () => {
+        if (detailMarkdownText && detailMarkdownText.innerText) {
+            navigator.clipboard.writeText(detailMarkdownText.innerText);
+            showToast("Clean Markdown report copied to clipboard!");
+        }
+    });
+}
 
-// Real-time Event Logger
+function showToast(msg) {
+    const existing = document.getElementById("term-toast");
+    if (existing) existing.remove();
+
+    const toast = document.createElement("div");
+    toast.id = "term-toast";
+    toast.innerText = msg;
+    toast.style.position = "fixed";
+    toast.style.bottom = "24px";
+    toast.style.right = "24px";
+    toast.style.background = "#10b981";
+    toast.style.color = "#ffffff";
+    toast.style.padding = "10px 18px";
+    toast.style.borderRadius = "8px";
+    toast.style.fontSize = "0.8rem";
+    toast.style.fontWeight = "600";
+    toast.style.boxShadow = "0 8px 24px rgba(0,0,0,0.5)";
+    toast.style.zIndex = "9999";
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2500);
+}
+
+// Trigger Manual Poll
+const triggerPollBtn = document.getElementById("trigger-poll-btn");
+if (triggerPollBtn) {
+    triggerPollBtn.addEventListener("click", async () => {
+        try {
+            addLog("Executing manual exchange scan cycle (NSE & BSE)...", "info");
+            await fetch("/api/watcher/trigger", { method: "POST" });
+            showToast("Exchange scan triggered!");
+        } catch (err) {
+            console.error("Poll error:", err);
+        }
+    });
+}
+
+// Trigger On-Demand Backfill
+const backfillBtn = document.getElementById("backfill-btn");
+if (backfillBtn) {
+    backfillBtn.addEventListener("click", async () => {
+        const sel = document.getElementById("backfill-select");
+        const symbol = sel ? sel.value : "INFY";
+        try {
+            addLog(`Scheduling on-demand concall backfill for ${symbol}...`, "warning");
+            await fetch(`/api/backfill/${symbol}`, { method: "POST" });
+            showToast(`Backfill initiated for ${symbol}`);
+        } catch (err) {
+            console.error("Backfill error:", err);
+        }
+    });
+}
+
+// 7. Real-time Console Log Stream
 function addLog(text, type = "info") {
+    if (!liveEventsLog) return;
     const item = document.createElement("div");
-    item.className = `log-item ${type}`;
-    const time = new Date().toLocaleTimeString();
+    item.className = `stream-line ${type}`;
+    const time = new Date().toLocaleTimeString("en-IN", { hour12: false });
     item.innerText = `[${time}] ${text}`;
     liveEventsLog.prepend(item);
-    if (liveEventsLog.children.length > 50) {
+    if (liveEventsLog.children.length > 60) {
         liveEventsLog.removeChild(liveEventsLog.lastChild);
     }
 }
 
-// WebSocket Connection
+// 8. WebSocket Connection
 function connectWebSocket() {
     const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
     const wsUrl = `${protocol}//${window.location.host}/ws`;
 
-    wsStatus.className = "status-pill disconnected";
-    wsLabel.innerText = "Connecting...";
+    if (wsStatus) wsStatus.className = "status-pill disconnected";
+    if (wsLabel) wsLabel.innerText = "CONNECTING...";
 
-    socket = new WebSocket(wsUrl);
+    try {
+        socket = new WebSocket(wsUrl);
 
-    socket.onopen = () => {
-        wsStatus.className = "status-pill connected";
-        wsLabel.innerText = "STREAM CONNECTED";
-        addLog("✅ Connected to Real-Time Concall WebSocket Feed", "success");
-    };
+        socket.onopen = () => {
+            if (wsStatus) wsStatus.className = "status-pill connected";
+            if (wsLabel) wsLabel.innerText = "STREAM LIVE";
+            addLog("Connected to Real-Time Exchange WebSocket Feed", "success");
+        };
 
-    socket.onmessage = (event) => {
-        try {
-            const msg = JSON.parse(event.data);
-            handleWsEvent(msg);
-        } catch (e) {
-            console.error("Error parsing WS message:", e);
-        }
-    };
+        socket.onmessage = (event) => {
+            try {
+                const msg = JSON.parse(event.data);
+                handleWsEvent(msg);
+            } catch (e) {
+                console.error("Error parsing WS message:", e);
+            }
+        };
 
-    socket.onclose = () => {
-        wsAttempts++;
-        if (wsAttempts >= 2) {
-            startHttpPolling();
-        } else {
-            wsStatus.className = "status-pill disconnected";
-            wsLabel.innerText = "Reconnecting...";
-            addLog("⚠️ WebSocket disconnected. Reconnecting in 3s...", "warning");
-            setTimeout(connectWebSocket, 3000);
-        }
-    };
+        socket.onclose = () => {
+            wsAttempts++;
+            if (wsAttempts >= 2) {
+                startHttpPolling();
+            } else {
+                if (wsStatus) wsStatus.className = "status-pill disconnected";
+                if (wsLabel) wsLabel.innerText = "RECONNECTING...";
+                setTimeout(connectWebSocket, 3000);
+            }
+        };
 
-    socket.onerror = (err) => {
-        console.error("WebSocket error:", err);
-    };
+        socket.onerror = () => {
+            wsAttempts++;
+            if (wsAttempts >= 2) startHttpPolling();
+        };
+    } catch (e) {
+        startHttpPolling();
+    }
 }
 
-// Handle WebSocket Events
 function handleWsEvent(msg) {
     const evt = msg.event;
     const data = msg.data || {};
 
     if (evt === "CONNECTED") {
-        addLog("📡 Stream synchronization active", "info");
+        addLog("Exchange feed synchronizer active", "info");
     } else if (evt === "FILING_DETECTED") {
-        addLog(`🚨 [${data.source}] New Transcript: ${data.company} (${data.symbol}) [${data.quarter}]`, "warning");
-        statFilings.innerText = parseInt(statFilings.innerText || 0) + 1;
+        addLog(`[${data.source}] Transcript detected: ${data.company} (${data.symbol}) [${data.quarter}]`, "warning");
+        if (statFilings) statFilings.innerText = parseInt(statFilings.innerText || 0) + 1;
     } else if (evt === "AUDIO_ONLY_FILED") {
-        addLog(`🎙️ [${data.source}] Audio recording filed: ${data.company} (Transcript awaited)`, "info");
-        statFilings.innerText = parseInt(statFilings.innerText || 0) + 1;
+        addLog(`[${data.source}] Audio disclosure filed: ${data.company} (Transcript pending)`, "info");
+        if (statFilings) statFilings.innerText = parseInt(statFilings.innerText || 0) + 1;
     } else if (evt === "EXTRACTION_COMPLETE") {
-        addLog(`📄 Extracted ${data.page_count} pages (${data.char_count} chars) for ${data.company}`, "info");
+        addLog(`Cleaned ${data.page_count} pages (${data.char_count} chars) for ${data.company}`, "info");
     } else if (evt === "NEW_SUMMARY") {
         const sum = data.summary;
-        addLog(`⚡ Summary ready for ${sum.company} (${sum.quarter})!`, "success");
+        addLog(`Summary synthesized for ${sum.company} (${sum.quarter})!`, "success");
         summariesMap.set(`${sum.nse_symbol}_${sum.quarter}`, sum);
         renderCompaniesList();
         selectCompany(sum);
     } else if (evt === "WATCHER_HEARTBEAT") {
-        if (data.recent_filings_count) {
+        if (data.recent_filings_count && statFilings) {
             statFilings.innerText = data.recent_filings_count;
         }
     }
 }
 
-// Render Companies List
+// 9. Render Companies List with Search & Sector Filter
 function renderCompaniesList() {
+    if (!companiesList) return;
     companiesList.innerHTML = "";
-    const list = Array.from(summariesMap.values());
-    statCompanies.innerText = list.length;
-    companiesCount.innerText = list.length;
+    
+    let list = Array.from(summariesMap.values());
+    if (statCompanies) statCompanies.innerText = list.length;
+    if (companiesCount) companiesCount.innerText = list.length;
+
+    // Apply Sector Filter
+    if (activeSectorFilter !== "ALL") {
+        list = list.filter(s => (s.sector || "").toLowerCase().includes(activeSectorFilter.toLowerCase()));
+    }
+
+    // Apply Search Query
+    if (searchQuery) {
+        list = list.filter(s => 
+            (s.company || "").toLowerCase().includes(searchQuery) ||
+            (s.nse_symbol || "").toLowerCase().includes(searchQuery) ||
+            (s.scrip_code || "").toLowerCase().includes(searchQuery) ||
+            (s.quarter || "").toLowerCase().includes(searchQuery)
+        );
+    }
 
     if (list.length === 0) {
-        companiesList.innerHTML = '<div class="empty-state">No concalls processed yet. Click Backfill above to fetch.</div>';
+        companiesList.innerHTML = '<div style="padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.78rem;">No concalls match current filter.</div>';
         return;
     }
 
     list.forEach(sum => {
         const card = document.createElement("div");
-        card.className = "company-card";
+        card.className = "pro-company-card";
         if (currentSummary && currentSummary.nse_symbol === sum.nse_symbol && currentSummary.quarter === sum.quarter) {
             card.classList.add("active");
         }
 
-        const scoreColor = (sum.sentiment_score || 0) >= 0 ? "var(--accent-green)" : "var(--accent-red)";
+        const score = sum.sentiment_score || 0;
+        const scoreColor = score >= 0 ? "var(--accent-emerald)" : "var(--accent-rose)";
+        const toneLabel = sum.management_tone || "Neutral";
+        const scoreTxt = (score > 0 ? "+" : "") + score.toFixed(2);
+        const srcBadgeClass = (sum.source === "BSE") ? "bse-tag" : "nse-tag";
 
         card.innerHTML = `
-            <div class="card-top">
-                <div class="card-title">${sum.company}</div>
-                <div class="card-symbol">${sum.nse_symbol || sum.scrip_code}</div>
+            <div class="pcc-top">
+                <div class="pcc-ticker-row">
+                    <span class="pcc-ticker">${sum.nse_symbol || sum.scrip_code}</span>
+                    <span class="pcc-quarter">${sum.quarter}</span>
+                </div>
+                <span class="exchange-tag ${srcBadgeClass}">${sum.source || 'NSE'}</span>
             </div>
-            <div class="card-meta">
-                <span class="pill-badge pill-quarter">${sum.quarter}</span>
-                <span class="pill-badge pill-source">${sum.source}</span>
-                <span style="color: ${scoreColor}; font-weight: 600;">${sum.management_tone || 'Neutral'} (${sum.sentiment_score ? (sum.sentiment_score > 0 ? '+' : '') + sum.sentiment_score.toFixed(2) : '0.00'})</span>
+            <div class="pcc-name" title="${sum.company}">${sum.company}</div>
+            <div class="pcc-footer">
+                <div class="pcc-sentiment-bar">
+                    <span class="pcc-dot" style="background: ${scoreColor}; box-shadow: 0 0 6px ${scoreColor};"></span>
+                    <span style="color: ${scoreColor}; font-weight: 700;">${toneLabel} (${scoreTxt})</span>
+                </div>
+                <span class="pcc-date">${sum.call_date || ''}</span>
             </div>
         `;
 
@@ -228,70 +346,137 @@ function renderCompaniesList() {
     });
 }
 
-// Select Company to view
+// 10. Select Company & Render Intelligence Dashboard
 function selectCompany(sum) {
     currentSummary = sum;
     renderCompaniesList(); // Refresh active state
 
-    detailEmpty.classList.add("hidden");
-    summaryView.classList.remove("hidden");
+    if (detailEmpty) detailEmpty.classList.add("hidden");
+    if (summaryView) summaryView.classList.remove("hidden");
 
     // Populate Headers
-    detailCompany.innerText = sum.company;
-    detailQuarter.innerText = sum.quarter;
-    detailSource.innerText = sum.source;
-    detailSymbol.innerText = sum.nse_symbol || "N/A";
-    detailScrip.innerText = sum.scrip_code || "N/A";
-    detailDate.innerText = sum.call_date || "N/A";
-    detailPdfLink.href = sum.source_url || "#";
+    if (detailCompany) detailCompany.innerText = sum.company;
+    if (detailQuarter) detailQuarter.innerText = sum.quarter;
+    if (detailSector) detailSector.innerText = sum.sector || "General";
+    if (detailSource) detailSource.innerText = sum.source || "NSE";
+    if (detailSymbol) detailSymbol.innerText = sum.nse_symbol || "N/A";
+    if (detailScrip) detailScrip.innerText = sum.scrip_code || "N/A";
+    if (detailDate) detailDate.innerText = sum.call_date || "N/A";
+    if (detailPdfLink) detailPdfLink.href = sum.source_url || "#";
 
+    // Tone & Sentiment Meter
     const tone = sum.management_tone || "Neutral";
-    const score = sum.sentiment_score ? (sum.sentiment_score > 0 ? `+${sum.sentiment_score.toFixed(2)}` : sum.sentiment_score.toFixed(2)) : "0.00";
-    detailTone.innerText = `${tone} (${score})`;
+    const score = sum.sentiment_score ? sum.sentiment_score : 0;
+    const scoreFormatted = (score > 0 ? `+${score.toFixed(2)}` : score.toFixed(2));
+    if (detailTone) {
+        detailTone.innerText = `${tone} (${scoreFormatted})`;
+        detailTone.className = score >= 0 ? "sw-rating text-bullish" : "sw-rating text-cautious";
+    }
+
+    if (sentimentFill) {
+        // Map -1.0..+1.0 to 10%..95%
+        const pct = Math.max(10, Math.min(95, Math.round(((score + 1) / 2) * 100)));
+        sentimentFill.style.width = `${pct}%`;
+        sentimentFill.style.background = score >= 0 
+            ? "linear-gradient(90deg, #10b981, #34d399)" 
+            : "linear-gradient(90deg, #f59e0b, #ef4444)";
+    }
+
+    // Populate Top 4 KPI Metrics
+    renderKpiCards(sum.key_metrics || []);
 
     // Populate TL;DR
-    detailTldr.innerHTML = (sum.tldr || []).map(b => `<li>${b}</li>`).join("");
+    if (detailTldr) {
+        detailTldr.innerHTML = (sum.tldr || []).map(b => `<li>${b}</li>`).join("");
+    }
 
     // Populate Risks
-    detailRisks.innerHTML = (sum.risks || []).map(r => `<li>${r}</li>`).join("");
+    if (detailRisks) {
+        detailRisks.innerHTML = (sum.risks || []).map(r => `<li>${r}</li>`).join("");
+    }
 
     // Populate Segments
-    detailSegments.innerHTML = (sum.segment_performance || []).map(seg => `
-        <div class="segment-item">
-            <h4>${seg.segment}</h4>
-            <p>${seg.notes}</p>
-        </div>
-    `).join("");
+    if (detailSegments) {
+        detailSegments.innerHTML = (sum.segment_performance || []).map(seg => `
+            <div class="segment-item">
+                <h4>${seg.segment}</h4>
+                <p>${seg.notes}</p>
+            </div>
+        `).join("");
+    }
 
-    // Populate Key Metrics
-    detailMetricsTable.innerHTML = (sum.key_metrics || []).map(km => `
-        <tr>
-            <td><strong>${km.metric}</strong></td>
-            <td><code>${km.value}</code></td>
-            <td>${km.context}</td>
-        </tr>
-    `).join("");
+    // Populate Key Metrics Table
+    if (detailMetricsTable) {
+        detailMetricsTable.innerHTML = (sum.key_metrics || []).map(km => `
+            <tr>
+                <td class="metric-title-cell">${km.metric}</td>
+                <td class="metric-val-cell">${km.value}</td>
+                <td class="metric-context-cell">${km.context}</td>
+            </tr>
+        `).join("");
+    }
 
     // Populate Management Highlights
-    detailCommentary.innerHTML = (sum.management_commentary || []).map(c => `<li>${c}</li>`).join("");
+    if (detailCommentary) {
+        detailCommentary.innerHTML = (sum.management_commentary || []).map(c => `<li>${c}</li>`).join("");
+    }
 
     // Populate Guidance
-    detailGuidance.innerHTML = (sum.guidance || []).map(g => `<li>${g}</li>`).join("");
+    if (detailGuidance) {
+        detailGuidance.innerHTML = (sum.guidance || []).map(g => `<li>${g}</li>`).join("");
+    }
 
     // Populate Notable Q&A
-    detailQaList.innerHTML = (sum.notable_qa || []).map(qa => `
-        <div class="qa-item">
-            <div class="qa-q">Q: ${qa.question}</div>
-            <div class="qa-asker">Asked by: ${qa.asked_by}</div>
-            <div class="qa-a"><strong>Management:</strong> ${qa.answer}</div>
-        </div>
-    `).join("");
+    if (detailQaList) {
+        detailQaList.innerHTML = (sum.notable_qa || []).map(qa => `
+            <div class="qa-turn-card">
+                <div class="qa-question-block">
+                    <span class="qa-role-badge role-analyst">ANALYST</span>
+                    <div>
+                        <div class="qa-q-text">${qa.question}</div>
+                        <div class="qa-asker-meta">Inquired by: ${qa.asked_by || 'Institutional Participant'}</div>
+                    </div>
+                </div>
+                <div class="qa-answer-block">
+                    <span class="qa-role-badge role-mgmt">MANAGEMENT</span>
+                    <div class="qa-a-text">${qa.answer}</div>
+                </div>
+            </div>
+        `).join("");
+    }
 
     // Populate Raw JSON
-    detailJsonText.innerText = JSON.stringify(sum, null, 2);
+    if (detailJsonText) {
+        detailJsonText.innerText = JSON.stringify(sum, null, 2);
+    }
 
     // Fetch or Generate Markdown View
     fetchMarkdown(sum.nse_symbol || sum.scrip_code);
+}
+
+// 11. Render Dynamic Top KPI Cards
+function renderKpiCards(metrics) {
+    if (!kpiMetricStrip) return;
+    kpiMetricStrip.innerHTML = "";
+    
+    // Choose top 4 metrics
+    const top = metrics.slice(0, 4);
+    if (top.length === 0) {
+        kpiMetricStrip.style.display = "none";
+        return;
+    }
+    kpiMetricStrip.style.display = "grid";
+
+    top.forEach(m => {
+        const card = document.createElement("div");
+        card.className = "kpi-card";
+        card.innerHTML = `
+            <div class="kpi-title">${m.metric}</div>
+            <div class="kpi-value">${m.value}</div>
+            <div class="kpi-context" title="${m.context}">${m.context}</div>
+        `;
+        kpiMetricStrip.appendChild(card);
+    });
 }
 
 async function fetchMarkdown(symbol) {
@@ -299,14 +484,14 @@ async function fetchMarkdown(symbol) {
         const res = await fetch(`/api/summaries/${symbol}/markdown`);
         if (res.ok) {
             const md = await res.text();
-            detailMarkdownText.innerText = md;
+            if (detailMarkdownText) detailMarkdownText.innerText = md;
         }
     } catch (e) {
-        detailMarkdownText.innerText = "# Markdown view unavailable";
+        if (detailMarkdownText) detailMarkdownText.innerText = "# Markdown report unavailable";
     }
 }
 
-// Initial Data Load
+// 12. App Initialization
 async function initApp() {
     try {
         const res = await fetch("/api/summaries");

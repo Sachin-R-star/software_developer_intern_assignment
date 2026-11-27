@@ -1,6 +1,6 @@
 import re
 from typing import Tuple, Optional
-from ..models import FilingType
+from src.models import FilingType
 
 
 class FilingClassifier:
