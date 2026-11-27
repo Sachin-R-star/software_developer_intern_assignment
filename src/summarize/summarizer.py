@@ -288,7 +288,7 @@ class ConcallSummarizer:
         for i, ch in enumerate(chunks[:2]):
             print(f"[ConcallSummarizer] Map phase: analyzing chunk {i+1}/{min(2, len(chunks))}...")
             prompt = MAP_CHUNK_PROMPT.format(chunk_text=ch.text[:6000])
-            res = self._call_llm(prompt)
+            res = self._call_llm(prompt, max_tokens=700)
             if res:
                 map_results.append(res)
             time.sleep(1.0)
@@ -310,7 +310,7 @@ class ConcallSummarizer:
             aggregated_insights=aggregated_str[:10000],
         )
 
-        final_json_str = self._call_llm(reduce_prompt)
+        final_json_str = self._call_llm(reduce_prompt, max_tokens=1800)
         if not final_json_str:
             return None
 
@@ -338,7 +338,7 @@ class ConcallSummarizer:
         )
         return summary
 
-    def _call_llm(self, prompt: str) -> Optional[str]:
+    def _call_llm(self, prompt: str, max_tokens: int = 1000) -> Optional[str]:
         """Calls configured LLM provider with error handling."""
         try:
             if self.provider == "gemini" and GEMINI_API_KEY:
@@ -349,26 +349,30 @@ class ConcallSummarizer:
                 return resp.text
             elif self.provider == "openai" and OPENAI_API_KEY:
                 from openai import OpenAI
-                client = OpenAI(api_key=OPENAI_API_KEY)
+                client = OpenAI(api_key=OPENAI_API_KEY, timeout=25.0)
                 resp = client.chat.completions.create(
                     model="gpt-4o-mini",
                     messages=[{"role": "user", "content": prompt}],
                     temperature=0.1,
+                    max_tokens=max_tokens,
                 )
                 return resp.choices[0].message.content
             elif self.provider == "groq" and GROQ_API_KEY:
                 from openai import OpenAI
                 client = OpenAI(base_url="https://api.groq.com/openai/v1", api_key=GROQ_API_KEY, timeout=25.0)
-                # Try high-performing models available on Groq LPUs
-                for groq_model in ["qwen/qwen3.8-27b", "openai/gpt-oss-120b"]:
+                # For Groq: use model suitable for requested token size
+                groq_models = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"] if max_tokens > 800 else ["qwen/qwen3.8-27b", "openai/gpt-oss-120b"]
+                for groq_model in groq_models:
                     try:
+                        # Cap token limit if using qwen (1000 OTPM limit)
+                        tok = min(max_tokens, 800) if "qwen" in groq_model else max_tokens
                         resp = client.chat.completions.create(
                             model=groq_model,
                             messages=[{"role": "user", "content": prompt}],
                             temperature=0.1,
-                            max_tokens=2500,
+                            max_tokens=tok,
                         )
-                        if resp and resp.choices:
+                        if resp and resp.choices and resp.choices[0].message.content:
                             return resp.choices[0].message.content
                     except Exception as e:
                         print(f"[ConcallSummarizer] Groq model {groq_model} warning: {e}")
