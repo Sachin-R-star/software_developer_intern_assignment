@@ -51,7 +51,7 @@
     {
       "metric": "Operating Margin",
       "value": "21%",
-      "context": "althy and includes some other mega deals in this pipeline. Operating margin was stable at 21%. Free cash flow was strong at $928 mn (Editor’"
+      "context": "althy and includes some other mega deals in this pipeline. Operating margin was stable at 21%. Free cash flow was strong at $928 mn (Editor\u2019"
     }
   ],
   "notable_qa": [
@@ -88,5 +88,6 @@
   "processing_time_sec": 3.27,
   "generated_at": "2026-11-26T14:07:24.472711",
   "raw_text_length": 101867,
-  "pages_count": 48
+  "pages_count": 48,
+  "sector": "Information Technology"
 }

@@ -12,7 +12,7 @@
     "Key risk/headwind: Macroeconomic volatility and selective discretionary client spending remained key areas of monitoring...."
   ],
   "management_commentary": [
-    "Vice President: National Stock Exchange of India Limited “Exchange Plaza”, Bandra – Kurla Complex Bandra (E), Mumbai – 400 051..."
+    "Vice President: National Stock Exchange of India Limited \u201cExchange Plaza\u201d, Bandra \u2013 Kurla Complex Bandra (E), Mumbai \u2013 400 051..."
   ],
   "guidance": [
     "Management reiterated disciplined execution towards mid-to-long term sustainable growth."
@@ -40,5 +40,6 @@
   "processing_time_sec": 0.05,
   "generated_at": "2026-11-26T14:08:18.928065",
   "raw_text_length": 775,
-  "pages_count": 1
+  "pages_count": 1,
+  "sector": "Automobile & Manufacturing"
 }

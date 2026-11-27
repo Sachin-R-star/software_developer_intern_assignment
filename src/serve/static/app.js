@@ -11,6 +11,63 @@ let pollingInterval = null;
 let activeSectorFilter = "ALL";
 let searchQuery = "";
 
+// Sector dictionary mapping & normalization
+const SECTOR_MAP = {
+    "INFY": "Information Technology",
+    "TCS": "Information Technology",
+    "ICICIBANK": "Banking & Financial Services",
+    "HDFCBANK": "Banking & Financial Services",
+    "SUNPHARMA": "Pharmaceuticals & Healthcare",
+    "DRREDDY": "Pharmaceuticals & Healthcare",
+    "MARUTI": "Automobile & Manufacturing",
+    "RELIANCE": "Diversified / Conglomerate"
+};
+
+function getCompanySector(sum) {
+    if (sum && sum.sector && sum.sector !== "None" && String(sum.sector).trim()) {
+        return sum.sector;
+    }
+    const sym = (sum.nse_symbol || sum.scrip_code || "").toUpperCase();
+    if (SECTOR_MAP[sym]) return SECTOR_MAP[sym];
+    const name = (sum.company || "").toLowerCase();
+    if (name.includes("technol") || name.includes("infosys") || name.includes("tata consultancy") || name.includes("tcs")) return "Information Technology";
+    if (name.includes("bank") || name.includes("financial")) return "Banking & Financial Services";
+    if (name.includes("pharma") || name.includes("laborator") || name.includes("health")) return "Pharmaceuticals & Healthcare";
+    if (name.includes("motor") || name.includes("maruti") || name.includes("auto")) return "Automobile & Manufacturing";
+    return "General";
+}
+
+function getSectorShortLabel(secName) {
+    const s = (secName || "").toLowerCase();
+    if (s.includes("technol") || s.includes("it")) return "IT";
+    if (s.includes("bank") || s.includes("financial")) return "Banking";
+    if (s.includes("pharma") || s.includes("health")) return "Pharma";
+    if (s.includes("auto") || s.includes("motor")) return "Auto";
+    return "Equity";
+}
+
+function updateSectorCounts() {
+    const all = Array.from(summariesMap.values());
+    let itCount = 0, bankCount = 0, pharmaCount = 0, autoCount = 0;
+    all.forEach(s => {
+        const sec = getCompanySector(s).toLowerCase();
+        if (sec.includes("technol") || sec.includes("it")) itCount++;
+        else if (sec.includes("bank") || sec.includes("financial")) bankCount++;
+        else if (sec.includes("pharma") || sec.includes("health")) pharmaCount++;
+        else if (sec.includes("auto") || sec.includes("motor")) autoCount++;
+    });
+    const cAll = document.getElementById("count-all");
+    const cIt = document.getElementById("count-it");
+    const cBank = document.getElementById("count-banking");
+    const cPharma = document.getElementById("count-pharma");
+    const cAuto = document.getElementById("count-auto");
+    if (cAll) cAll.innerText = `(${all.length})`;
+    if (cIt) cIt.innerText = `(${itCount})`;
+    if (cBank) cBank.innerText = `(${bankCount})`;
+    if (cPharma) cPharma.innerText = `(${pharmaCount})`;
+    if (cAuto) cAuto.innerText = `(${autoCount})`;
+}
+
 // DOM Elements
 const wsStatus = document.getElementById("ws-status");
 const wsLabel = document.getElementById("ws-label");
@@ -319,12 +376,21 @@ function renderCompaniesList() {
     companiesList.innerHTML = "";
     
     let list = Array.from(summariesMap.values());
+    updateSectorCounts();
     if (statCompanies) statCompanies.innerText = list.length;
     if (companiesCount) companiesCount.innerText = list.length;
 
     // Apply Sector Filter
     if (activeSectorFilter !== "ALL") {
-        list = list.filter(s => (s.sector || "").toLowerCase().includes(activeSectorFilter.toLowerCase()));
+        const filter = activeSectorFilter.toLowerCase();
+        list = list.filter(s => {
+            const sec = getCompanySector(s).toLowerCase();
+            if (filter === "it") return sec.includes("technol") || sec.includes("it");
+            if (filter === "banking") return sec.includes("bank") || sec.includes("financial");
+            if (filter === "pharma") return sec.includes("pharma") || sec.includes("health");
+            if (filter === "auto") return sec.includes("auto") || sec.includes("motor");
+            return sec.includes(filter);
+        });
     }
 
     // Apply Search Query
@@ -333,7 +399,8 @@ function renderCompaniesList() {
             (s.company || "").toLowerCase().includes(searchQuery) ||
             (s.nse_symbol || "").toLowerCase().includes(searchQuery) ||
             (s.scrip_code || "").toLowerCase().includes(searchQuery) ||
-            (s.quarter || "").toLowerCase().includes(searchQuery)
+            (s.quarter || "").toLowerCase().includes(searchQuery) ||
+            getCompanySector(s).toLowerCase().includes(searchQuery)
         );
     }
 
@@ -354,6 +421,7 @@ function renderCompaniesList() {
         const toneLabel = sum.management_tone || "Neutral";
         const scoreTxt = (score > 0 ? "+" : "") + score.toFixed(2);
         const srcBadgeClass = (sum.source === "BSE") ? "bse-tag" : "nse-tag";
+        const secLabel = getSectorShortLabel(getCompanySector(sum));
 
         card.innerHTML = `
             <div class="pcc-top">
@@ -361,7 +429,10 @@ function renderCompaniesList() {
                     <span class="pcc-ticker">${sum.nse_symbol || sum.scrip_code}</span>
                     <span class="pcc-quarter">${sum.quarter}</span>
                 </div>
-                <span class="exchange-tag ${srcBadgeClass}">${sum.source || 'NSE'}</span>
+                <div style="display: flex; gap: 4px; align-items: center;">
+                    <span class="sector-tag">${secLabel}</span>
+                    <span class="exchange-tag ${srcBadgeClass}">${sum.source || 'NSE'}</span>
+                </div>
             </div>
             <div class="pcc-name" title="${sum.company}">${sum.company}</div>
             <div class="pcc-footer">
@@ -396,7 +467,7 @@ function selectCompany(sum, userTriggered = false) {
     // Populate Headers
     if (detailCompany) detailCompany.innerText = sum.company;
     if (detailQuarter) detailQuarter.innerText = sum.quarter;
-    if (detailSector) detailSector.innerText = sum.sector || "General";
+    if (detailSector) detailSector.innerText = getCompanySector(sum);
     if (detailSource) detailSource.innerText = sum.source || "NSE";
     if (detailSymbol) detailSymbol.innerText = sum.nse_symbol || "N/A";
     if (detailScrip) detailScrip.innerText = sum.scrip_code || "N/A";

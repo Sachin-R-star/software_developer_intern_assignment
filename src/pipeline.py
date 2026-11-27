@@ -45,6 +45,9 @@ class ConcallPipeline:
                 with open(path, "r", encoding="utf-8") as f:
                     data = json.load(f)
                     summary = ConcallSummary(**data)
+                    if not summary.sector:
+                        target_info = TARGET_COMPANIES.get((summary.nse_symbol or "").upper(), {})
+                        summary.sector = target_info.get("sector")
                     key = f"{summary.nse_symbol}_{summary.quarter}"
                     self.summaries[key] = summary
             except Exception:
@@ -158,6 +161,9 @@ class ConcallPipeline:
             {"company": filing.company, "quarter": quarter},
         )
         summary = self.summarizer.generate_summary(filing, extracted, quarter)
+        if not summary.sector:
+            target_info = TARGET_COMPANIES.get((filing.nse_symbol or "").upper(), {})
+            summary.sector = target_info.get("sector")
 
         # Save JSON output
         json_file = OUTPUT_DIR / f"{canonical_key}.json"

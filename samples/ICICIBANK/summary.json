@@ -8,7 +8,7 @@
   "source_url": "https://nsearchives.nseindia.in/corporate/ICICI2022_23102026175603_NSEBSE23102026.pdf",
   "tldr": [
     "ICICI Bank Limited delivered quarterly performance for Latest Quarter with management tone reflecting bullish.",
-    "Key financial call-outs: EBITDA at 21.8% (by 8.5% year-on-year to ₹12,811 crore in Q2-2027 5. Core operating profit grew b).",
+    "Key financial call-outs: EBITDA at 21.8% (by 8.5% year-on-year to \u20b912,811 crore in Q2-2027 5. Core operating profit grew b).",
     "Outlook: outlook on how we expect them to move going forward....",
     "Key risk/headwind: Macroeconomic volatility and selective discretionary client spending remained key areas of monitoring...."
   ],
@@ -32,7 +32,7 @@
     },
     {
       "segment": "India",
-      "notes": "strategy, aligned with India’s evolving economic landscape."
+      "notes": "strategy, aligned with India\u2019s evolving economic landscape."
     },
     {
       "segment": "Digital",
@@ -43,7 +43,7 @@
     {
       "metric": "EBITDA",
       "value": "21.8%",
-      "context": "by 8.5% year-on-year to ₹12,811 crore in Q2-2027 5. Core operating profit grew by 21.8% year-on-year to ₹20,805 crore in Q2-2027 6. Core ope"
+      "context": "by 8.5% year-on-year to \u20b912,811 crore in Q2-2027 5. Core operating profit grew by 21.8% year-on-year to \u20b920,805 crore in Q2-2027 6. Core ope"
     }
   ],
   "notable_qa": [
@@ -62,5 +62,6 @@
   "processing_time_sec": 6.67,
   "generated_at": "2026-11-26T14:07:58.983446",
   "raw_text_length": 81436,
-  "pages_count": 42
+  "pages_count": 42,
+  "sector": "Banking & Financial Services"
 }

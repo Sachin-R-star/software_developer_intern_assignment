@@ -8,15 +8,15 @@
   "source_url": "https://nsearchives.nseindia.in/corporate/TCS_CORPCS_14102026155941_SEInt14102026_signed.pdf",
   "tldr": [
     "Tata Consultancy Services Limited delivered quarterly performance for Latest Quarter with management tone reflecting bullish.",
-    "Key financial call-outs: Revenue at 0.5% (e for the quarter was ₹73,188 crore. In constant currency, revenue grew 0.5% seq).",
+    "Key financial call-outs: Revenue at 0.5% (e for the quarter was \u20b973,188 crore. In constant currency, revenue grew 0.5% seq).",
     "Outlook: And we expect some of that to continue....",
     "Key risk/headwind: and our continued ecosystem investments would be our headwinds...."
   ],
   "management_commentary": [
     "Tata Consultancy Services Limited: Transcript for Earnings Conference Call October 08, 2026,19:00 hrs IST (09:30 hrs US ET)...",
-    "Nehal Shah: Thank you, operator. Good evening and welcome, everyone. Thank you for joining us today to discuss TCS' ﬁnancial results for the second quarter of FY 2027 that ended on September 3...",
-    "Nehal Shah: Ms. Aarthi Subramanian, Executive Director, President, and Chief Operating OƯicer....",
-    "Nehal Shah: Our management team will give a brief overview of the company's performance followed by a Q&A session. As you are aware, we don't provide any speciﬁc revenue or earnings guidance, ..."
+    "Nehal Shah: Thank you, operator. Good evening and welcome, everyone. Thank you for joining us today to discuss TCS' \ufb01nancial results for the second quarter of FY 2027 that ended on September 3...",
+    "Nehal Shah: Ms. Aarthi Subramanian, Executive Director, President, and Chief Operating O\u01aficer....",
+    "Nehal Shah: Our management team will give a brief overview of the company's performance followed by a Q&A session. As you are aware, we don't provide any speci\ufb01c revenue or earnings guidance, ..."
   ],
   "guidance": [
     "And we expect some of that to continue."
@@ -31,7 +31,7 @@
     {
       "metric": "Revenue",
       "value": "0.5%",
-      "context": "e for the quarter was ₹73,188 crore. In constant currency, revenue grew 0.5% sequentially and 2.8% year-on-year. International revenue grew "
+      "context": "e for the quarter was \u20b973,188 crore. In constant currency, revenue grew 0.5% sequentially and 2.8% year-on-year. International revenue grew "
     },
     {
       "metric": "Operating Margin",
@@ -46,8 +46,8 @@
   ],
   "notable_qa": [
     {
-      "question": "convert investments into sustainable growth while preserving the discipline that has consistently underpinned our proﬁtability. Our net margins for the quarter were 19%. DSO stood at 74 days, constant sequentially in dol...",
-      "answer": "Thank you, Samir. Good evening, everyone. The biggest opportunity in front of us is in helping clients translate advancements in AI into business outcomes. Clients see TCS as a partner who can use AI to enable growth, speed, eƯiciency. They are keen to invest the productivity ben...",
+      "question": "convert investments into sustainable growth while preserving the discipline that has consistently underpinned our pro\ufb01tability. Our net margins for the quarter were 19%. DSO stood at 74 days, constant sequentially in dol...",
+      "answer": "Thank you, Samir. Good evening, everyone. The biggest opportunity in front of us is in helping clients translate advancements in AI into business outcomes. Clients see TCS as a partner who can use AI to enable growth, speed, e\u01aficiency. They are keen to invest the productivity ben...",
       "asked_by": "Our priority remains clear"
     },
     {
@@ -61,8 +61,8 @@
       "asked_by": "We are seeing three distinct demand patterns"
     },
     {
-      "question": "Hi, Krithi. Thanks for the opportunity. My ﬁrst question: Your core markets’ growth accelerated quite nicely in this quarter. Do you think the momentum in this part in the international business to continue in the coming...",
-      "answer": "Sudheer, deﬁnitely, looking at all the parameters, I don't want to comment on the immediate next quarter basis, but on a medium-term basis, looking at the TCV, looking at the pipeline and the client conversations that we are having, we're conﬁdent that growth momentum will contin...",
+      "question": "Hi, Krithi. Thanks for the opportunity. My \ufb01rst question: Your core markets\u2019 growth accelerated quite nicely in this quarter. Do you think the momentum in this part in the international business to continue in the coming...",
+      "answer": "Sudheer, de\ufb01nitely, looking at all the parameters, I don't want to comment on the immediate next quarter basis, but on a medium-term basis, looking at the TCV, looking at the pipeline and the client conversations that we are having, we're con\ufb01dent that growth momentum will contin...",
       "asked_by": "Sudheer Guntupalli"
     }
   ],
@@ -78,5 +78,6 @@
   "processing_time_sec": 3.44,
   "generated_at": "2026-11-26T14:07:38.085069",
   "raw_text_length": 50566,
-  "pages_count": 29
+  "pages_count": 29,
+  "sector": "Information Technology"
 }

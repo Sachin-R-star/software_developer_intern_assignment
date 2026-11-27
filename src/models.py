@@ -73,6 +73,7 @@ class ConcallSummary(BaseModel):
     risks: List[str]
 
     # Enhanced & Bonus fields
+    sector: Optional[str] = "General"
     management_tone: Optional[str] = "Neutral"  # e.g., Bullish, Cautious, Optimistic, Neutral
     sentiment_score: Optional[float] = 0.0      # -1.0 to +1.0
     audio_only: Optional[bool] = False
