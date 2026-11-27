@@ -8,14 +8,27 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Storage Paths
-DATA_DIR = BASE_DIR / os.getenv("DATA_DIR", "data")
-CACHE_DIR = BASE_DIR / os.getenv("CACHE_DIR", "data/cache")
-TEXT_DIR = BASE_DIR / os.getenv("TEXT_DIR", "data/text")
-OUTPUT_DIR = BASE_DIR / os.getenv("OUTPUT_DIR", "data/output")
-SAMPLES_DIR = BASE_DIR / "samples"
+IS_SERVERLESS = bool(os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"))
 
-for d in [DATA_DIR, CACHE_DIR, TEXT_DIR, OUTPUT_DIR, SAMPLES_DIR]:
-    d.mkdir(parents=True, exist_ok=True)
+if IS_SERVERLESS:
+    BASE_STORAGE = Path("/tmp")
+    DATA_DIR = BASE_STORAGE / "data"
+    CACHE_DIR = BASE_STORAGE / "cache"
+    TEXT_DIR = BASE_STORAGE / "text"
+    OUTPUT_DIR = BASE_STORAGE / "output"
+    SAMPLES_DIR = BASE_DIR / "samples"
+else:
+    DATA_DIR = BASE_DIR / os.getenv("DATA_DIR", "data")
+    CACHE_DIR = BASE_DIR / os.getenv("CACHE_DIR", "data/cache")
+    TEXT_DIR = BASE_DIR / os.getenv("TEXT_DIR", "data/text")
+    OUTPUT_DIR = BASE_DIR / os.getenv("OUTPUT_DIR", "data/output")
+    SAMPLES_DIR = BASE_DIR / "samples"
+
+for d in [DATA_DIR, CACHE_DIR, TEXT_DIR, OUTPUT_DIR]:
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+    except Exception as e:
+        pass
 
 # Watcher Settings
 WATCHER_POLL_INTERVAL = int(os.getenv("WATCHER_POLL_INTERVAL_SECONDS", "60"))

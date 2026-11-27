@@ -31,7 +31,16 @@ class ConcallPipeline:
 
     def _load_stored_summaries(self):
         """Loads all existing summaries from disk into memory on startup."""
-        for path in list(OUTPUT_DIR.glob("*.json")) + list(SAMPLES_DIR.glob("*/*.json")):
+        json_files = []
+        for d in [OUTPUT_DIR, SAMPLES_DIR]:
+            try:
+                if d.exists():
+                    json_files.extend(list(d.glob("*.json")))
+                    json_files.extend(list(d.glob("*/*.json")))
+            except Exception:
+                pass
+
+        for path in json_files:
             try:
                 with open(path, "r", encoding="utf-8") as f:
                     data = json.load(f)

@@ -15,7 +15,10 @@ class BSEWatcher:
     BSE_ATTACH_BASE = "https://www.bseindia.com/xml-data/corpfiling/AttachLive/"
 
     def __init__(self):
-        self._temp_dir = tempfile.TemporaryDirectory()
+        try:
+            self._temp_dir = tempfile.TemporaryDirectory(dir=tempfile.gettempdir())
+        except Exception:
+            self._temp_dir = tempfile.TemporaryDirectory()
         self._bse_client = None
 
     def _get_client(self):

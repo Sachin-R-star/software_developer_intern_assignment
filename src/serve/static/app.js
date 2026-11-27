@@ -3,6 +3,27 @@
 let socket = null;
 let currentSummary = null;
 let summariesMap = new Map();
+let wsAttempts = 0;
+let pollingInterval = null;
+
+function startHttpPolling() {
+    if (pollingInterval) return;
+    wsStatus.className = "status-pill connected";
+    wsLabel.innerText = "LIVE (HTTP POLLING)";
+    addLog("ℹ️ Operating in serverless mode — live sync active (10s)", "info");
+    pollingInterval = setInterval(async () => {
+        try {
+            const res = await fetch("/api/summaries");
+            if (res.ok) {
+                const list = await res.json();
+                list.forEach(sum => {
+                    summariesMap.set(`${sum.nse_symbol}_${sum.quarter}`, sum);
+                });
+                renderCompaniesList();
+            }
+        } catch (e) {}
+    }, 10000);
+}
 
 // DOM Elements
 const wsStatus = document.getElementById("ws-status");
@@ -122,10 +143,15 @@ function connectWebSocket() {
     };
 
     socket.onclose = () => {
-        wsStatus.className = "status-pill disconnected";
-        wsLabel.innerText = "Reconnecting...";
-        addLog("⚠️ WebSocket disconnected. Reconnecting in 3s...", "warning");
-        setTimeout(connectWebSocket, 3000);
+        wsAttempts++;
+        if (wsAttempts >= 2) {
+            startHttpPolling();
+        } else {
+            wsStatus.className = "status-pill disconnected";
+            wsLabel.innerText = "Reconnecting...";
+            addLog("⚠️ WebSocket disconnected. Reconnecting in 3s...", "warning");
+            setTimeout(connectWebSocket, 3000);
+        }
     };
 
     socket.onerror = (err) => {
