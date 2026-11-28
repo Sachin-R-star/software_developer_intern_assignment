@@ -428,6 +428,50 @@ function handleWsEvent(msg) {
     }
 }
 
+const SEARCH_SYNONYMS = {
+    "sbi": ["sbin", "state bank", "state bank of india"],
+    "state bank": ["sbin", "sbi"],
+    "reliance": ["reliance", "ril", "reliance industries"],
+    "ril": ["reliance", "ril"],
+    "bajaj finance": ["bajfinance", "bajaj finance"],
+    "bajaj fin": ["bajfinance", "bajaj finance"],
+    "bajfinance": ["bajaj finance", "bajaj fin"],
+    "bajaj": ["bajfinance", "bajaj-auto", "bajaj auto", "bajaj"],
+    "tata": ["tcs", "tatamotors", "tatasteel", "titan"],
+    "hdfc": ["hdfcbank", "hdfc bank"],
+    "icici": ["icicibank", "icici bank"],
+    "kotak": ["kotakbank", "kotak mahindra"],
+    "airtel": ["bhartiartl", "bharti airtel"],
+    "l&t": ["lt", "larsen & toubro", "larsen"],
+    "lt": ["larsen & toubro", "larsen", "lt"],
+    "m&m": ["m&m", "mahindra"],
+    "mahindra": ["m&m", "mahindra & mahindra"]
+};
+
+function matchesSearchItem(item, q) {
+    if (!q) return true;
+    const comp = (item.company || "").toLowerCase();
+    const sym = (item.nse_symbol || "").toLowerCase();
+    const scrip = (item.scrip_code || "").toLowerCase();
+    const qtr = (item.quarter || "").toLowerCase();
+    const sec = (item.sector || (typeof getCompanySector === "function" ? getCompanySector(item) : "") || "").toLowerCase();
+
+    if (comp.includes(q) || sym.includes(q) || scrip.includes(q) || qtr.includes(q) || sec.includes(q)) {
+        return true;
+    }
+
+    for (const [key, aliases] of Object.entries(SEARCH_SYNONYMS)) {
+        if (q.includes(key) || key.includes(q)) {
+            for (const alias of aliases) {
+                if (comp.includes(alias) || sym.includes(alias) || alias.includes(sym)) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
 // 9. Render Companies List with Search & Sector Filter
 function renderCompaniesList() {
     if (!companiesList) return;
@@ -454,28 +498,20 @@ function renderCompaniesList() {
         });
     }
 
-    // Apply Search Query
+    // Apply Search Query with Synonyms
     if (searchQuery) {
-        list = list.filter(s => 
-            (s.company || "").toLowerCase().includes(searchQuery) ||
-            (s.nse_symbol || "").toLowerCase().includes(searchQuery) ||
-            (s.scrip_code || "").toLowerCase().includes(searchQuery) ||
-            (s.quarter || "").toLowerCase().includes(searchQuery) ||
-            getCompanySector(s).toLowerCase().includes(searchQuery)
-        );
+        list = list.filter(s => matchesSearchItem(s, searchQuery));
     }
+
+    // Sort list alphabetically by ticker symbol
+    list.sort((a, b) => (a.nse_symbol || "").localeCompare(b.nse_symbol || ""));
 
     // Discover uningested matching securities from Master Directory
     let uningestedMatches = [];
     if (searchQuery && masterDirectory && masterDirectory.length > 0) {
         const existingSymbols = new Set(Array.from(summariesMap.values()).map(s => s.nse_symbol));
         uningestedMatches = masterDirectory.filter(m => 
-            !existingSymbols.has(m.nse_symbol) && (
-                m.company.toLowerCase().includes(searchQuery) ||
-                m.nse_symbol.toLowerCase().includes(searchQuery) ||
-                (m.scrip_code && m.scrip_code.includes(searchQuery)) ||
-                m.sector.toLowerCase().includes(searchQuery)
-            )
+            !existingSymbols.has(m.nse_symbol) && matchesSearchItem(m, searchQuery)
         );
     }
 
