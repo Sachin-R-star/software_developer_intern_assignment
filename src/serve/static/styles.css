@@ -82,8 +82,9 @@ body.terminal-body {
    ========================================================================== */
 
 .terminal-header {
-    height: 60px;
-    padding: 0 1.25rem;
+    min-height: 56px;
+    height: auto;
+    padding: 0.4rem 1.25rem;
     background: var(--bg-surface);
     border-bottom: 1px solid var(--border-medium);
     display: flex;
@@ -92,7 +93,8 @@ body.terminal-body {
     position: sticky;
     top: 0;
     z-index: 50;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    gap: 0.75rem;
 }
 
 .header-left, .header-right {
@@ -623,10 +625,10 @@ body.terminal-body {
 
 .sector-chips-bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.25rem;
-    overflow-x: auto;
-    scrollbar-width: none;
+    gap: 0.28rem;
+    padding: 0.35rem 0 0.15rem 0;
 }
 
 .sector-chips-bar::-webkit-scrollbar {
@@ -1566,30 +1568,27 @@ body.terminal-body {
    4. THOROUGH RESPONSIVE BREAKPOINTS (LAPTOP / TABLET / MOBILE)
    ========================================================================== */
 
-/* Laptop Screens (1024px to 1366px, MacBooks / ThinkPads) */
-@media (max-width: 1366px) {
+/* 1. Large Laptops & Standard Monitors (1281px to 1440px) */
+@media (max-width: 1440px) {
     .terminal-workspace {
-        grid-template-columns: 270px minmax(0, 1fr) 260px;
+        grid-template-columns: 270px minmax(0, 1fr) 230px;
     }
     .terminal-header {
-        padding: 0 1rem;
+        padding: 0.4rem 1rem;
+        gap: 0.65rem;
     }
     .market-status-bar {
-        padding: 0.25rem 0.6rem;
-        gap: 0.5rem;
-    }
-    .market-node {
-        font-size: 0.65rem;
+        padding: 0.25rem 0.55rem;
+        gap: 0.45rem;
     }
     .kpi-metric-strip {
         gap: 0.5rem;
     }
     .kpi-card {
-        padding: 0.65rem 0.75rem;
+        padding: 0.6rem 0.75rem;
     }
-    .kpi-value {
-        font-size: 1.05rem;
-    }
+    .kpi-title { font-size: 0.65rem; }
+    .kpi-value { font-size: 1.05rem; }
     .intelligence-header {
         padding: 1rem 1.15rem;
     }
@@ -1598,10 +1597,80 @@ body.terminal-body {
     }
 }
 
-/* Medium Laptops & Large Tablets Landscape (861px to 1080px) */
-@media (max-width: 1080px) {
+/* 2. Standard Laptops (1025px to 1280px) — MacBooks 13", ThinkPads, 1366x768, 1080p @ 125%/150% Zoom */
+@media (max-width: 1280px) {
     .terminal-workspace {
-        grid-template-columns: 250px minmax(0, 1fr);
+        grid-template-columns: 260px minmax(0, 1fr);
+    }
+    /* Hide telemetry stream column on laptops to give main analysis studio generous breathing room */
+    .col-telemetry {
+        display: none;
+    }
+    .terminal-header {
+        padding: 0.4rem 0.85rem;
+        gap: 0.5rem;
+    }
+    /* Streamline market status bar */
+    .market-status-bar .node-text {
+        display: none;
+    }
+    .market-status-bar {
+        padding: 0.25rem 0.5rem;
+        gap: 0.4rem;
+    }
+    /* Header right side compact formatting */
+    .backfill-wrapper {
+        max-width: 260px;
+    }
+    .select-styled select {
+        max-width: 140px;
+        font-size: 0.7rem;
+        padding: 0.25rem 0.4rem;
+    }
+    .ctrl-btn {
+        padding: 0.35rem 0.6rem;
+        font-size: 0.68rem;
+    }
+    /* Stack Intelligence Header to prevent any overlap */
+    .intelligence-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        padding: 0.95rem 1.15rem;
+    }
+    .ih-meta-right {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        border-top: 1px solid var(--border-subtle);
+        padding-top: 0.65rem;
+        gap: 0.75rem;
+    }
+    .sentiment-widget {
+        min-width: 180px;
+        flex: 1;
+        max-width: 320px;
+    }
+    .ih-action-bar {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+    }
+    .kpi-metric-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+    .pane-grid-2 {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+    }
+}
+
+/* 3. Medium Laptops & Tablets Landscape (861px to 1024px) */
+@media (max-width: 1024px) {
+    .terminal-workspace {
+        grid-template-columns: 240px minmax(0, 1fr);
     }
     .col-telemetry {
         display: none;
@@ -1612,9 +1681,12 @@ body.terminal-body {
     .pane-grid-2 {
         grid-template-columns: 1fr;
     }
+    .market-status-bar {
+        display: none;
+    }
 }
 
-/* Tablet Portrait & Mobile Screens (<= 860px) */
+/* 4. Tablet Portrait & Mobile Screens (<= 860px) */
 @media (max-width: 860px) {
     .terminal-header {
         height: auto;
