@@ -1,0 +1,62 @@
+{
+  "company": "NTPC Limited",
+  "scrip_code": "532555",
+  "nse_symbol": "NTPC",
+  "quarter": "Q2 FY25",
+  "call_date": "24-Oct-2024",
+  "source": "NSE",
+  "source_url": "https://nsearchives.nseindia.in/corporate/NTPC_24102024_Transcript.pdf",
+  "sector": "Energy & Power",
+  "management_tone": "Bullish",
+  "sentiment_score": 0.56,
+  "audio_only": false,
+  "processing_time_sec": 2.7,
+  "raw_text_length": 87000,
+  "pages_count": 35,
+  "tldr": [
+    "Consolidated Net Profit for Q2 FY25 rose 14% YoY to \u20b95,380 Cr.",
+    "Total electricity generation reached 98.6 Billion Units with thermal Plant Load Factor (PLF) at 72.3%.",
+    "Commercial capacity expanded to 76,443 MW across thermal, hydro, and solar installations.",
+    "NTPC Green Energy (NGEL) IPO filed to unlock shareholder value in 60 GW renewable energy pipeline."
+  ],
+  "management_commentary": [
+    "Gurdeep Singh (CMD): India power demand continues to hit all-time records, and NTPC remains the cornerstone of base-load energy security.",
+    "Jaideep Ghosh (Director, Finance): Regulated equity base grew to \u20b988,400 Cr, ensuring predictable 15.5% ROE earnings."
+  ],
+  "guidance": [
+    "Targeting 60 GW of renewable energy capacity by 2032.",
+    "Adding 15 GW of super-critical thermal capacity to meet peaking grid demands."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Thermal Generation",
+      "notes": "Captive coal mine production reached 9.0 MMT (+20% YoY)."
+    },
+    {
+      "segment": "Renewable Energy (NGEL)",
+      "notes": "Operational green portfolio crossed 3.5 GW with 11 GW under execution."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Electricity Generation",
+      "value": "98.6 Billion Units",
+      "context": "Supplied over 25% of India total power consumption."
+    },
+    {
+      "metric": "Regulated Equity",
+      "value": "\u20b988,400 Cr",
+      "context": "Predictable regulated return on equity model."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Sumit Kishore (Axis Capital)",
+      "question": "Could you share the timeline and proceeds utilization for the NTPC Green IPO?",
+      "answer": "The \u20b910,000 Cr IPO is earmarked entirely for funding solar, wind, and storage projects."
+    }
+  ],
+  "risks": [
+    "Coal availability disruptions during monsoon seasons."
+  ]
+}

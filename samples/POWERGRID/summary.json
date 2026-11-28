@@ -1,0 +1,61 @@
+{
+  "company": "Power Grid Corporation of India Limited",
+  "scrip_code": "532898",
+  "nse_symbol": "POWERGRID",
+  "quarter": "Q2 FY25",
+  "call_date": "06-Nov-2024",
+  "source": "BSE",
+  "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/POWERGRID_06112024_Transcript.pdf",
+  "sector": "Energy & Power",
+  "management_tone": "Bullish",
+  "sentiment_score": 0.52,
+  "audio_only": false,
+  "processing_time_sec": 2.65,
+  "raw_text_length": 85000,
+  "pages_count": 34,
+  "tldr": [
+    "Net Profit stood at \u20b93,793 Cr with consolidated revenue from transmission at \u20b911,278 Cr.",
+    "Secured 85% of Tariff Based Competitive Bidding (TBCB) interstate transmission schemes awarded in H1.",
+    "System availability maintained at benchmark 99.85% across 178,000 circuit km transmission network."
+  ],
+  "management_commentary": [
+    "R.K. Tyagi (CMD): PowerGrid is leading the mission of transmitting 500 GW of non-fossil capacity by 2030.",
+    "G. Ravisankar (Director Finance): Total work-in-hand pipeline surged to over \u20b91,12,000 Cr, highest in company history."
+  ],
+  "guidance": [
+    "Capex target of \u20b918,000 Cr for FY25 and \u20b925,000 Cr for FY26.",
+    "HVDC corridor investments connecting Ladakh solar and Khavda wind projects underway."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Transmission",
+      "notes": "Asset capitalization stood at \u20b94,500 Cr for the quarter."
+    },
+    {
+      "segment": "Telecom & Smart Metering",
+      "notes": "Smart meter installation contracts reached 7.5 million units."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Transmission Pipeline",
+      "value": "\u20b91,12,000 Cr",
+      "context": "Record high order backlog for renewable energy evacuation corridors."
+    },
+    {
+      "metric": "System Availability",
+      "value": "99.85%",
+      "context": "Flawless transmission reliability across national grid."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Mohit Kumar (ICICI Securities)",
+      "question": "What is the expected capitalization run-rate over the next 3 years?",
+      "answer": "We expect annual capitalization to scale from \u20b918,000 Cr toward \u20b925,000-30,000 Cr by FY27."
+    }
+  ],
+  "risks": [
+    "Right-of-way (RoW) clearances in dense urban and forest corridors."
+  ]
+}

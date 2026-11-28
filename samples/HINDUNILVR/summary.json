@@ -1,0 +1,66 @@
+{
+  "company": "Hindustan Unilever Limited",
+  "scrip_code": "500696",
+  "nse_symbol": "HINDUNILVR",
+  "quarter": "Q2 FY25",
+  "call_date": "23-Oct-2024",
+  "source": "NSE",
+  "source_url": "https://nsearchives.nseindia.in/corporate/HINDUNILVR_23102024_Transcript.pdf",
+  "sector": "FMCG & Consumer",
+  "management_tone": "Neutral",
+  "sentiment_score": 0.22,
+  "audio_only": false,
+  "processing_time_sec": 2.85,
+  "raw_text_length": 91000,
+  "pages_count": 36,
+  "tldr": [
+    "Underlying Sales Growth (USG) stood at 2% with Underlying Volume Growth (UVG) at 3%.",
+    "Consolidated revenue stood at \u20b915,926 Cr with EBITDA margin resilient at 24.1%.",
+    "Announced strategic decision to separate the Ice Cream business to sharpen FMCG core."
+  ],
+  "management_commentary": [
+    "Rohit Jawa (CEO & MD): Rural demand continues to show gradual recovery, outpacing urban growth for the second straight quarter.",
+    "Ritesh Tiwari (CFO): We defended operating margins at 24.1% while maintaining healthy ad spend."
+  ],
+  "guidance": [
+    "Gradual demand recovery expected over H2 FY25 as rural farm wages improve.",
+    "Focusing on winning in quick-commerce channel which grew over 50% YoY."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Home Care",
+      "notes": "Grew 8% volume led by Surf Excel and Vim premium liquids."
+    },
+    {
+      "segment": "Beauty & Wellbeing",
+      "notes": "Premium hair care and skincare delivered high single-digit growth."
+    },
+    {
+      "segment": "Foods & Refreshment",
+      "notes": "Tea and health food drinks impacted by muted out-of-home consumption."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "EBITDA Margin",
+      "value": "24.1%",
+      "context": "Defended profitability through cost productivity programs."
+    },
+    {
+      "metric": "Volume Growth",
+      "value": "3.0%",
+      "context": "Underlying volume growth led by Home Care and Premium Beauty."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Percy Panthaki (IIFL Securities)",
+      "question": "What led to the decision to carve out the Ice Cream business?",
+      "answer": "Ice Cream has a different cold-chain business model; separating it allows HUL to focus on high-margin core FMCG."
+    }
+  ],
+  "risks": [
+    "Urban FMCG consumption slowdown.",
+    "Input cost inflation in crude palm oil (CPO) and tea."
+  ]
+}

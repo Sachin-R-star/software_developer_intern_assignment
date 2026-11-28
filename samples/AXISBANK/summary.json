@@ -1,0 +1,61 @@
+{
+  "company": "Axis Bank Limited",
+  "scrip_code": "532215",
+  "nse_symbol": "AXISBANK",
+  "quarter": "Q2 FY25",
+  "call_date": "17-Oct-2024",
+  "source": "NSE",
+  "source_url": "https://nsearchives.nseindia.in/corporate/AXISBANK_17102024_Transcript.pdf",
+  "sector": "Banking & Financial Services",
+  "management_tone": "Bullish",
+  "sentiment_score": 0.51,
+  "audio_only": false,
+  "processing_time_sec": 2.7,
+  "raw_text_length": 89400,
+  "pages_count": 36,
+  "tldr": [
+    "Net profit surged 18% YoY to \u20b96,917 Cr with Net Interest Income (NII) rising 9% to \u20b913,483 Cr.",
+    "Gross NPA improved to 1.44% (down 29 bps YoY) with provision coverage ratio at 77%.",
+    "Domestic loan book grew 11% YoY led by retail mortgages and small business lending."
+  ],
+  "management_commentary": [
+    "Amitabh Chaudhry (MD & CEO): Our GPS strategy (Growth, Profitability, Sustainability) delivered broad-based performance across asset and liability businesses.",
+    "Citibank retail consumer portfolio integration completed with zero customer attrition."
+  ],
+  "guidance": [
+    "Targeting loan growth 300-400 bps higher than industry average.",
+    "Cost-to-assets ratio targeted to trend below 2.0% over medium term."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Retail Assets",
+      "notes": "Formed 60% of total loans; secured home and auto loans grew 15% YoY."
+    },
+    {
+      "segment": "Corporate Banking",
+      "notes": "Mid-corporate book expanded 22% YoY on strong working capital demand."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Net Profit (PAT)",
+      "value": "\u20b96,917 Cr",
+      "context": "Up 18% YoY driven by fee income and lower provisioning."
+    },
+    {
+      "metric": "Gross NPA",
+      "value": "1.44%",
+      "context": "Multi-year low bad loan ratio reflecting prudent underwriting."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Manish Shukla (Citigroup)",
+      "question": "How is the Citi credit card portfolio performing post-migration?",
+      "answer": "Spends and active customer metrics have exceeded pre-acquisition projections."
+    }
+  ],
+  "risks": [
+    "Elevated cost of deposits due to retail deposit competition."
+  ]
+}

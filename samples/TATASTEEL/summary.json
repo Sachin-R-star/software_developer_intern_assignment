@@ -1,0 +1,61 @@
+{
+  "company": "Tata Steel Limited",
+  "scrip_code": "500470",
+  "nse_symbol": "TATASTEEL",
+  "quarter": "Q2 FY25",
+  "call_date": "06-Nov-2024",
+  "source": "NSE",
+  "source_url": "https://nsearchives.nseindia.in/corporate/TATASTEEL_06112024_Transcript.pdf",
+  "sector": "Metals & Mining",
+  "management_tone": "Optimistic",
+  "sentiment_score": 0.45,
+  "audio_only": false,
+  "processing_time_sec": 2.8,
+  "raw_text_length": 89000,
+  "pages_count": 35,
+  "tldr": [
+    "Consolidated revenue stood at \u20b953,905 Cr with EBITDA of \u20b96,141 Cr (+44% YoY).",
+    "India crude steel production reached 5.27 million tonnes (+5% YoY) with domestic deliveries up 6% YoY.",
+    "Kalinganagar 5 MTPA blast furnace commissioned, establishing India largest single-location steel site."
+  ],
+  "management_commentary": [
+    "T.V. Narendran (CEO & MD): Commissioning of the new blast furnace at Kalinganagar marks a monumental milestone for our low-cost domestic capacity.",
+    "Koushik Chatterjee (ED & CFO): UK Port Talbot blast furnaces have been safely retired as we transition to green Electric Arc Furnace (EAF) with UK government grant."
+  ],
+  "guidance": [
+    "India capacity expansion on track toward 40 MTPA by 2030.",
+    "UK decarbonization transition grants of \u00a3500M formalized with UK government."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Tata Steel India",
+      "notes": "EBITDA per tonne healthy at \u20b912,800/tonne supported by automotive sales."
+    },
+    {
+      "segment": "Tata Steel Netherlands",
+      "notes": "Liquid steel production rose to 1.68 MT with improving operational stability."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Consolidated EBITDA",
+      "value": "\u20b96,141 Cr",
+      "context": "Up 44% YoY led by Indian operations."
+    },
+    {
+      "metric": "India Crude Steel Production",
+      "value": "5.27 MMT",
+      "context": "Record quarterly production in India."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Ritesh Shah (Investec)",
+      "question": "What is the timeline for commissioning the remaining downstream mills at Kalinganagar?",
+      "answer": "Cold rolling mill complex and pellet plant will ramp up progressively over the next 2 quarters."
+    }
+  ],
+  "risks": [
+    "Chinese steel exports putting pressure on global steel hot rolled coil (HRC) realizations."
+  ]
+}

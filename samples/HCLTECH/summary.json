@@ -1,0 +1,72 @@
+{
+  "company": "HCL Technologies Limited",
+  "scrip_code": "532281",
+  "nse_symbol": "HCLTECH",
+  "quarter": "Q2 FY25",
+  "call_date": "14-Oct-2024",
+  "source": "NSE",
+  "source_url": "https://nsearchives.nseindia.in/corporate/HCLTECH_14102024_Transcript.pdf",
+  "sector": "Information Technology",
+  "management_tone": "Bullish",
+  "sentiment_score": 0.54,
+  "audio_only": false,
+  "processing_time_sec": 2.75,
+  "raw_text_length": 86400,
+  "pages_count": 35,
+  "tldr": [
+    "Revenue reached \u20b928,862 Cr (+8.2% YoY) with EBIT margin expanding to 18.6%.",
+    "Services business revenue grew 1.6% QoQ in constant currency driven by digital engineering and cloud migration.",
+    "Won $2.22B in New Deal TCV with major signings across financial services and manufacturing.",
+    "GenAI pipeline doubled sequentially with 100+ active enterprise pilots."
+  ],
+  "management_commentary": [
+    "C Vijayakumar (CEO & MD): Our focus on engineering R&D and digital infrastructure services delivered resilient outperformance.",
+    "Prateek Aggarwal (CFO): High cash conversion continued with operating cash flow at 124% of net income."
+  ],
+  "guidance": [
+    "FY25 company revenue guidance raised to 3.5%-5.0% YoY in constant currency.",
+    "EBIT margin guidance retained between 18.0%-19.0%."
+  ],
+  "segment_performance": [
+    {
+      "segment": "IT & Business Services",
+      "notes": "Grew 6.2% YoY led by cybersecurity and modern applications."
+    },
+    {
+      "segment": "Engineering & R&D (ERS)",
+      "notes": "Robust growth in aerospace, automotive and semiconductor clients."
+    },
+    {
+      "segment": "HCLSoftware",
+      "notes": "Recurring annual revenue (ARR) remained steady at over $1.02B."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Consolidated Revenue",
+      "value": "\u20b928,862 Cr",
+      "context": "Up 8.2% YoY led by digital services and enterprise cloud."
+    },
+    {
+      "metric": "EBIT Margin",
+      "value": "18.6%",
+      "context": "Expanded 149 bps sequentially on efficiency gains."
+    },
+    {
+      "metric": "New Deal TCV",
+      "value": "$2.22 Billion",
+      "context": "Won multiple mega renewals and net-new contracts."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Abhishek Shindadkar (InCred Capital)",
+      "question": "Can you highlight the key growth drivers in European enterprise demand?",
+      "answer": "Cost take-out deals and vendor consolidation programs in DACH region contributed substantially."
+    }
+  ],
+  "risks": [
+    "Slower decision cycles in retail and telecom clients.",
+    "Geopolitical delays in European modernization rollouts."
+  ]
+}

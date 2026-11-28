@@ -1,0 +1,61 @@
+{
+  "company": "Tech Mahindra Limited",
+  "scrip_code": "532755",
+  "nse_symbol": "TECHM",
+  "quarter": "Q2 FY25",
+  "call_date": "19-Oct-2024",
+  "source": "NSE",
+  "source_url": "https://nsearchives.nseindia.in/corporate/TECHM_19102024_Transcript.pdf",
+  "sector": "Information Technology",
+  "management_tone": "Optimistic",
+  "sentiment_score": 0.38,
+  "audio_only": false,
+  "processing_time_sec": 2.6,
+  "raw_text_length": 78900,
+  "pages_count": 32,
+  "tldr": [
+    "Consolidated revenue stood at \u20b913,313 Cr with net profit surging 153% YoY to \u20b91,250 Cr.",
+    "EBIT margin reached 9.6% (+490 bps YoY) under the Project Fortius margin turnaround roadmap.",
+    "Net new deal bookings were $603M with balanced contribution from Telecom and Manufacturing."
+  ],
+  "management_commentary": [
+    "Mohit Joshi (CEO & MD): Project Fortius turnaround strategy is progressing ahead of schedule with tangible margin expansion.",
+    "Rohit Anand (CFO): Voluntary attrition reduced to 10.6% reflecting stable workforce engagement."
+  ],
+  "guidance": [
+    "On track to achieve 15% operating margin by FY27.",
+    "Focusing on high-value enterprise accounts and reducing subcontractor overheads."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Communications & Media",
+      "notes": "Stabilizing after 4 quarters of contraction; 5G BSS modernization deals signed."
+    },
+    {
+      "segment": "Manufacturing & Auto",
+      "notes": "Grew 4.1% QoQ with solid traction in aerospace and smart factories."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Net Profit (PAT)",
+      "value": "\u20b91,250 Cr",
+      "context": "Surged 153% YoY on operational turnaround."
+    },
+    {
+      "metric": "EBIT Margin",
+      "value": "9.6%",
+      "context": "Expanded 490 bps YoY on Project Fortius cost discipline."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Vibhor Singhal (Nuvama Equities)",
+      "question": "What are the biggest drivers of the margin recovery so far?",
+      "answer": "Pyramid rationalization, reducing subcontractor costs by 200 bps, and offshoring."
+    }
+  ],
+  "risks": [
+    "Prolonged telecom capex freeze among global telecom operators."
+  ]
+}

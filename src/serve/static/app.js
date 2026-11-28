@@ -6,6 +6,7 @@
 let socket = null;
 let currentSummary = null;
 let summariesMap = new Map();
+let masterDirectory = [];
 let wsAttempts = 0;
 let pollingInterval = null;
 let activeSectorFilter = "ALL";
@@ -16,16 +17,49 @@ const SECTOR_MAP = {
     "INFY": "Information Technology",
     "TCS": "Information Technology",
     "WIPRO": "Information Technology",
+    "HCLTECH": "Information Technology",
+    "TECHM": "Information Technology",
+    "LTIM": "Information Technology",
     "ICICIBANK": "Banking & Financial Services",
     "HDFCBANK": "Banking & Financial Services",
     "SBIN": "Banking & Financial Services",
+    "KOTAKBANK": "Banking & Financial Services",
+    "AXISBANK": "Banking & Financial Services",
+    "BAJFINANCE": "Banking & Financial Services",
+    "BAJAJFINSV": "Banking & Financial Services",
     "SUNPHARMA": "Pharmaceuticals & Healthcare",
     "DRREDDY": "Pharmaceuticals & Healthcare",
+    "CIPLA": "Pharmaceuticals & Healthcare",
+    "APOLLOHOSP": "Pharmaceuticals & Healthcare",
+    "DIVISLAB": "Pharmaceuticals & Healthcare",
     "MARUTI": "Automobile & Manufacturing",
     "TATAMOTORS": "Automobile & Manufacturing",
+    "M&M": "Automobile & Manufacturing",
+    "BAJAJ-AUTO": "Automobile & Manufacturing",
+    "HEROMOTOCO": "Automobile & Manufacturing",
+    "EICHERMOT": "Automobile & Manufacturing",
     "RELIANCE": "Conglomerate & Energy",
+    "NTPC": "Energy & Power",
+    "POWERGRID": "Energy & Power",
+    "ONGC": "Energy & Power",
+    "COALINDIA": "Energy & Power",
+    "BPCL": "Energy & Power",
+    "ITC": "FMCG & Consumer",
+    "HINDUNILVR": "FMCG & Consumer",
+    "NESTLEIND": "FMCG & Consumer",
+    "BRITANNIA": "FMCG & Consumer",
+    "TITAN": "FMCG & Consumer",
+    "ASIANPAINT": "FMCG & Consumer",
+    "TATASTEEL": "Metals & Mining",
+    "JSWSTEEL": "Metals & Mining",
+    "HINDALCO": "Metals & Mining",
     "BHARTIARTL": "Telecommunications",
-    "LT": "Infrastructure & Engineering"
+    "LT": "Infrastructure & Engineering",
+    "ULTRACEMCO": "Infrastructure & Materials",
+    "GRASIM": "Infrastructure & Materials",
+    "ADANIENT": "Conglomerate & Infra",
+    "ADANIPORTS": "Infrastructure & Logistics",
+    "ZOMATO": "New-Age Tech & Consumer"
 };
 
 function getCompanySector(sum) {
@@ -35,54 +69,61 @@ function getCompanySector(sum) {
     const sym = (sum.nse_symbol || sum.scrip_code || "").toUpperCase();
     if (SECTOR_MAP[sym]) return SECTOR_MAP[sym];
     const name = (sum.company || "").toLowerCase();
-    if (name.includes("technol") || name.includes("infosys") || name.includes("tata consultancy") || name.includes("wipro") || name.includes("tcs")) return "Information Technology";
-    if (name.includes("bank") || name.includes("financial")) return "Banking & Financial Services";
-    if (name.includes("pharma") || name.includes("laborator") || name.includes("health") || name.includes("reddy")) return "Pharmaceuticals & Healthcare";
-    if (name.includes("motor") || name.includes("maruti") || name.includes("auto")) return "Automobile & Manufacturing";
-    if (name.includes("reliance") || name.includes("energy") || name.includes("petro")) return "Conglomerate & Energy";
+    if (name.includes("technol") || name.includes("infosys") || name.includes("tata consultancy") || name.includes("wipro") || name.includes("tcs") || name.includes("hcl")) return "Information Technology";
+    if (name.includes("bank") || name.includes("financial") || name.includes("finserv")) return "Banking & Financial Services";
+    if (name.includes("pharma") || name.includes("laborator") || name.includes("health") || name.includes("reddy") || name.includes("cipla")) return "Pharmaceuticals & Healthcare";
+    if (name.includes("motor") || name.includes("maruti") || name.includes("auto") || name.includes("mahindra")) return "Automobile & Manufacturing";
+    if (name.includes("reliance") || name.includes("energy") || name.includes("petro") || name.includes("power") || name.includes("ntpc") || name.includes("ongc")) return "Energy & Power";
+    if (name.includes("unilever") || name.includes("itc") || name.includes("nestle") || name.includes("titan") || name.includes("fmcg") || name.includes("paint")) return "FMCG & Consumer";
+    if (name.includes("steel") || name.includes("metal") || name.includes("mining") || name.includes("hindalco") || name.includes("jsw")) return "Metals & Mining";
     if (name.includes("airtel") || name.includes("telecom") || name.includes("bharti")) return "Telecommunications";
-    if (name.includes("toubro") || name.includes("infra") || name.includes("engineer")) return "Infrastructure & Engineering";
+    if (name.includes("toubro") || name.includes("infra") || name.includes("engineer") || name.includes("cement")) return "Infrastructure & Engineering";
     return "General";
 }
 
 function getSectorShortLabel(secName) {
     const s = (secName || "").toLowerCase();
-    if (s.includes("technol") || s.includes("it") || s.includes("wipro") || s.includes("software")) return "IT";
+    if (s.includes("technol") || s.includes("it") || s.includes("software")) return "IT";
     if (s.includes("bank") || s.includes("financial")) return "Banking";
-    if (s.includes("pharma") || s.includes("health")) return "Pharma";
     if (s.includes("auto") || s.includes("motor")) return "Auto";
-    if (s.includes("energy") || s.includes("conglomerate")) return "Energy";
+    if (s.includes("pharma") || s.includes("health")) return "Pharma";
+    if (s.includes("energy") || s.includes("power") || s.includes("oil") || s.includes("petro")) return "Energy";
+    if (s.includes("fmcg") || s.includes("consumer") || s.includes("food") || s.includes("retail")) return "FMCG";
+    if (s.includes("metal") || s.includes("steel") || s.includes("mining")) return "Metals";
     if (s.includes("telecom") || s.includes("airtel")) return "Telecom";
-    if (s.includes("infra") || s.includes("engineer")) return "Infra";
+    if (s.includes("infra") || s.includes("engineer") || s.includes("cement")) return "Infra";
     return "Equity";
 }
 
 function updateSectorCounts() {
     const all = Array.from(summariesMap.values());
-    let itCount = 0, bankCount = 0, pharmaCount = 0, autoCount = 0, energyCount = 0, infraCount = 0;
+    let itCount = 0, bankCount = 0, autoCount = 0, pharmaCount = 0, energyCount = 0, fmcgCount = 0, metalsCount = 0;
     all.forEach(s => {
         const sec = getCompanySector(s).toLowerCase();
         if (sec.includes("technol") || sec.includes("it")) itCount++;
         else if (sec.includes("bank") || sec.includes("financial")) bankCount++;
-        else if (sec.includes("pharma") || sec.includes("health")) pharmaCount++;
         else if (sec.includes("auto") || sec.includes("motor")) autoCount++;
-        else if (sec.includes("energy") || sec.includes("conglomerate")) energyCount++;
-        else if (sec.includes("telecom") || sec.includes("infra") || sec.includes("engineer")) infraCount++;
+        else if (sec.includes("pharma") || sec.includes("health")) pharmaCount++;
+        else if (sec.includes("energy") || sec.includes("power") || sec.includes("oil") || sec.includes("conglomerate")) energyCount++;
+        else if (sec.includes("fmcg") || sec.includes("consumer") || sec.includes("food")) fmcgCount++;
+        else if (sec.includes("metal") || sec.includes("steel") || sec.includes("infra") || sec.includes("telecom")) metalsCount++;
     });
     const cAll = document.getElementById("count-all");
     const cIt = document.getElementById("count-it");
     const cBank = document.getElementById("count-banking");
-    const cPharma = document.getElementById("count-pharma");
     const cAuto = document.getElementById("count-auto");
+    const cPharma = document.getElementById("count-pharma");
     const cEnergy = document.getElementById("count-energy");
-    const cInfra = document.getElementById("count-infra");
+    const cFmcg = document.getElementById("count-fmcg");
+    const cMetals = document.getElementById("count-metals");
     if (cAll) cAll.innerText = `(${all.length})`;
     if (cIt) cIt.innerText = `(${itCount})`;
     if (cBank) cBank.innerText = `(${bankCount})`;
-    if (cPharma) cPharma.innerText = `(${pharmaCount})`;
     if (cAuto) cAuto.innerText = `(${autoCount})`;
+    if (cPharma) cPharma.innerText = `(${pharmaCount})`;
     if (cEnergy) cEnergy.innerText = `(${energyCount})`;
-    if (cInfra) cInfra.innerText = `(${infraCount})`;
+    if (cFmcg) cFmcg.innerText = `(${fmcgCount})`;
+    if (cMetals) cMetals.innerText = `(${metalsCount})`;
 }
 
 // DOM Elements
@@ -404,10 +445,11 @@ function renderCompaniesList() {
             const sec = getCompanySector(s).toLowerCase();
             if (filter === "it") return sec.includes("technol") || sec.includes("it");
             if (filter === "banking") return sec.includes("bank") || sec.includes("financial");
-            if (filter === "pharma") return sec.includes("pharma") || sec.includes("health");
             if (filter === "auto") return sec.includes("auto") || sec.includes("motor");
-            if (filter === "energy") return sec.includes("energy") || sec.includes("conglomerate");
-            if (filter === "infra") return sec.includes("infra") || sec.includes("telecom") || sec.includes("engineer");
+            if (filter === "pharma") return sec.includes("pharma") || sec.includes("health");
+            if (filter === "energy") return sec.includes("energy") || sec.includes("power") || sec.includes("oil") || sec.includes("conglomerate");
+            if (filter === "fmcg") return sec.includes("fmcg") || sec.includes("consumer") || sec.includes("food");
+            if (filter === "metals") return sec.includes("metal") || sec.includes("steel") || sec.includes("infra") || sec.includes("telecom") || sec.includes("engineer");
             return sec.includes(filter);
         });
     }
@@ -423,11 +465,26 @@ function renderCompaniesList() {
         );
     }
 
-    if (list.length === 0) {
-        companiesList.innerHTML = '<div style="padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.78rem;">No concalls match current filter.</div>';
+    // Discover uningested matching securities from Master Directory
+    let uningestedMatches = [];
+    if (searchQuery && masterDirectory && masterDirectory.length > 0) {
+        const existingSymbols = new Set(Array.from(summariesMap.values()).map(s => s.nse_symbol));
+        uningestedMatches = masterDirectory.filter(m => 
+            !existingSymbols.has(m.nse_symbol) && (
+                m.company.toLowerCase().includes(searchQuery) ||
+                m.nse_symbol.toLowerCase().includes(searchQuery) ||
+                (m.scrip_code && m.scrip_code.includes(searchQuery)) ||
+                m.sector.toLowerCase().includes(searchQuery)
+            )
+        );
+    }
+
+    if (list.length === 0 && uningestedMatches.length === 0) {
+        companiesList.innerHTML = '<div style="padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.78rem;">No listed securities match current query.</div>';
         return;
     }
 
+    // Render active concall summaries
     list.forEach(sum => {
         const card = document.createElement("div");
         card.className = "pro-company-card";
@@ -469,6 +526,44 @@ function renderCompaniesList() {
 
         companiesList.appendChild(card);
     });
+
+    // Render discovered uningested securities with 1-click Ingest
+    if (uningestedMatches.length > 0) {
+        const divider = document.createElement("div");
+        divider.style.padding = "8px 12px";
+        divider.style.fontSize = "0.68rem";
+        divider.style.color = "var(--fin-ochre-light)";
+        divider.style.fontWeight = "700";
+        divider.style.borderTop = "1px solid var(--border-subtle)";
+        divider.style.marginTop = "8px";
+        divider.innerText = `AVAILABLE ON NSE/BSE FOR ON-DEMAND INGESTION (${uningestedMatches.length}):`;
+        companiesList.appendChild(divider);
+
+        uningestedMatches.forEach(mItem => {
+            const discCard = document.createElement("div");
+            discCard.className = "pro-company-card";
+            discCard.style.border = "1px dashed rgba(245, 158, 11, 0.35)";
+            discCard.style.background = "rgba(245, 158, 11, 0.03)";
+
+            discCard.innerHTML = `
+                <div class="pcc-top">
+                    <div class="pcc-ticker-row">
+                        <span class="pcc-ticker" style="color: var(--fin-ochre-light);">${mItem.nse_symbol}</span>
+                        <span class="pcc-quarter">${mItem.cap || 'NSE/BSE'}</span>
+                    </div>
+                    <span class="sector-tag">${getSectorShortLabel(mItem.sector)}</span>
+                </div>
+                <div class="pcc-name" style="color: #cbd5e1;">${mItem.company}</div>
+                <div class="pcc-footer" style="margin-top: 6px; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.65rem; color: var(--text-muted);">Scrip: ${mItem.scrip_code}</span>
+                    <button class="ctrl-btn btn-primary" style="padding: 3px 8px; font-size: 0.65rem;" onclick="triggerDirectIngest('${mItem.nse_symbol}', event)">
+                        ⚡ INGEST CONCALL
+                    </button>
+                </div>
+            `;
+            companiesList.appendChild(discCard);
+        });
+    }
 }
 
 // 10. Select Company & Render Intelligence Dashboard
@@ -623,6 +718,18 @@ async function fetchMarkdown(symbol) {
 // 12. App Initialization
 async function initApp() {
     try {
+        // Fetch Master Equities Directory
+        try {
+            const mRes = await fetch("/api/companies/master");
+            if (mRes.ok) {
+                masterDirectory = await mRes.json();
+                populateBackfillSelect(masterDirectory);
+            }
+        } catch (me) {
+            console.error("Master directory error:", me);
+        }
+
+        // Fetch Processed Concall Summaries
         const res = await fetch("/api/summaries");
         if (res.ok) {
             const list = await res.json();
@@ -639,5 +746,29 @@ async function initApp() {
     }
     connectWebSocket();
 }
+
+function populateBackfillSelect(companies) {
+    const sel = document.getElementById("backfill-select");
+    if (!sel || !companies || companies.length === 0) return;
+    sel.innerHTML = "";
+    const sorted = [...companies].sort((a, b) => a.company.localeCompare(b.company));
+    sorted.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.nse_symbol;
+        opt.innerText = `${c.nse_symbol} (${c.company})`;
+        sel.appendChild(opt);
+    });
+}
+
+window.triggerDirectIngest = async function(symbol, evt) {
+    if (evt) evt.stopPropagation();
+    try {
+        addLog(`Scheduling on-demand concall ingestion for ${symbol} from exchange disclosures...`, "warning");
+        await fetch(`/api/backfill/${symbol}`, { method: "POST" });
+        showToast(`Backfill initiated for ${symbol}`);
+    } catch (err) {
+        console.error("Ingest error:", err);
+    }
+};
 
 window.addEventListener("DOMContentLoaded", initApp);

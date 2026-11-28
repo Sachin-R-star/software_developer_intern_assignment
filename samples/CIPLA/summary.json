@@ -1,0 +1,61 @@
+{
+  "company": "Cipla Limited",
+  "scrip_code": "500087",
+  "nse_symbol": "CIPLA",
+  "quarter": "Q2 FY25",
+  "call_date": "29-Oct-2024",
+  "source": "BSE",
+  "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/CIPLA_29102024_Transcript.pdf",
+  "sector": "Pharmaceuticals & Healthcare",
+  "management_tone": "Optimistic",
+  "sentiment_score": 0.46,
+  "audio_only": false,
+  "processing_time_sec": 2.65,
+  "raw_text_length": 83000,
+  "pages_count": 33,
+  "tldr": [
+    "Consolidated revenue stood at \u20b97,051 Cr (+8.8% YoY) with EBITDA margin at 26.7%.",
+    "One-India domestic formulation business grew 5% YoY led by chronic therapy outperformance.",
+    "North America revenue reached an all-time high of $237M (+4% YoY) led by generic Lanreotide and Albuterol."
+  ],
+  "management_commentary": [
+    "Umang Vohra (MD & Global CEO): Consistent execution across our core branded prescription and US complex generics portfolios drove solid profitability.",
+    "Ashish Adukia (Global CFO): Net cash surplus exceeded \u20b98,200 Cr, providing strong dry powder for strategic inorganic acquisitions."
+  ],
+  "guidance": [
+    "Full-year EBITDA margin guidance maintained between 24.5%-25.5%.",
+    "Advancing generic Advair and peptide injectable pipeline for US regulatory clearance."
+  ],
+  "segment_performance": [
+    {
+      "segment": "One-India Formulations",
+      "notes": "Respiratory and Cardiac therapies maintained market leadership (#1 in India)."
+    },
+    {
+      "segment": "North America Generics",
+      "notes": "Differentiated respiratory and injectable portfolio defended pricing."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "North America Revenue",
+      "value": "$237 Million",
+      "context": "Highest ever quarterly US revenue."
+    },
+    {
+      "metric": "EBITDA Margin",
+      "value": "26.7%",
+      "context": "Supported by favorable product mix and operational efficiencies."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Prakash Agarwal (Axis Capital)",
+      "question": "What is the update on Goa and Pithampur US FDA remediation status?",
+      "answer": "We have submitted comprehensive CAPA responses and are waiting for reinspection scheduling."
+    }
+  ],
+  "risks": [
+    "FDA regulatory inspection delays for key generic inhaler approvals."
+  ]
+}

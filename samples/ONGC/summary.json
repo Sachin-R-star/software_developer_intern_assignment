@@ -1,0 +1,61 @@
+{
+  "company": "Oil and Natural Gas Corporation Limited",
+  "scrip_code": "500312",
+  "nse_symbol": "ONGC",
+  "quarter": "Q2 FY25",
+  "call_date": "12-Nov-2024",
+  "source": "NSE",
+  "source_url": "https://nsearchives.nseindia.in/corporate/ONGC_12112024_Transcript.pdf",
+  "sector": "Energy & Power",
+  "management_tone": "Optimistic",
+  "sentiment_score": 0.42,
+  "audio_only": false,
+  "processing_time_sec": 2.75,
+  "raw_text_length": 86000,
+  "pages_count": 34,
+  "tldr": [
+    "Standalone Net Profit for Q2 FY25 was \u20b911,984 Cr with revenue of \u20b933,881 Cr.",
+    "Crude oil net realization stood at $80.3/bbl after special additional excise duty (windfall tax) adjustments.",
+    "KG-DWN-98/2 deepwater block oil production ramped up to 25,000 barrels per day."
+  ],
+  "management_commentary": [
+    "Arun Kumar Singh (Chairman): KG Basin production ramp-up is offsetting legacy mature field decline.",
+    "Vivekanand (Director Finance): Consolidated net debt reduced on healthy internal operational cash flows."
+  ],
+  "guidance": [
+    "Targeting KG-98/2 peak production of 45,000 bopd oil and 10 mmscmd gas by mid-2025.",
+    "Annual exploration capex budget maintained at \u20b932,000-34,000 Cr."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Offshore Operations",
+      "notes": "Western and Eastern offshore contributed 72% of total hydrocarbon production."
+    },
+    {
+      "segment": "ONGC Videsh (OVL)",
+      "notes": "Overseas equity production stable at 10.5 MMTOE."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Net Realization",
+      "value": "$80.3/bbl",
+      "context": "Healthy crude pricing environment supporting upstream cash flows."
+    },
+    {
+      "metric": "Quarterly PAT",
+      "value": "\u20b911,984 Cr",
+      "context": "Robust operational earnings."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Probal Sen (ICICI Securities)",
+      "question": "What is the status of the floating production storage and offloading (FPSO) in KG Basin?",
+      "answer": "FPSO is operating smoothly with 6 wells hooked up; remaining subsea wells will be connected by Q4."
+    }
+  ],
+  "risks": [
+    "Volatile global crude oil benchmark prices and windfall tax adjustments."
+  ]
+}

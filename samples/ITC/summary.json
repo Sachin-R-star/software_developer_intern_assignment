@@ -1,0 +1,65 @@
+{
+  "company": "ITC Limited",
+  "scrip_code": "500875",
+  "nse_symbol": "ITC",
+  "quarter": "Q2 FY25",
+  "call_date": "24-Oct-2024",
+  "source": "BSE",
+  "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ITC_24102024_Transcript.pdf",
+  "sector": "FMCG & Consumer",
+  "management_tone": "Optimistic",
+  "sentiment_score": 0.48,
+  "audio_only": false,
+  "processing_time_sec": 2.8,
+  "raw_text_length": 88000,
+  "pages_count": 35,
+  "tldr": [
+    "Gross Revenue reached \u20b919,327 Cr (+16.8% YoY) with Net Profit at \u20b95,078 Cr.",
+    "FMCG-Others revenue expanded 5.4% YoY with EBITDA margins reaching 8.3% amid high commodity food inflation.",
+    "Hotels business revenue grew 12% YoY with demerger into ITC Hotels Limited on track for listing."
+  ],
+  "management_commentary": [
+    "Sanjiv Puri (CMD): Our portfolio strategy of building future-ready consumer brands demonstrated resilience despite consumer inflation.",
+    "Supratim Dutta (CFO): Agri-business revenue jumped 47% YoY driven by leaf tobacco and value-added agri exports."
+  ],
+  "guidance": [
+    "Hotels demerger scheme received NCLT sanction; listing expected within months.",
+    "Accelerating direct-to-consumer and modern trade quick-commerce distribution."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Cigarettes",
+      "notes": "Volume growth resilient at 3% YoY on stable tax regime and product innovation."
+    },
+    {
+      "segment": "FMCG Others",
+      "notes": "Aashirvaad, Sunfeast, and Bingo brands gained consumer market share."
+    },
+    {
+      "segment": "Hotels",
+      "notes": "RevPAR grew 10% YoY with industry-best occupancy rates."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Gross Revenue",
+      "value": "\u20b919,327 Cr",
+      "context": "Up 16.8% YoY across Agri, FMCG, and Hospitality."
+    },
+    {
+      "metric": "Cigarette EBIT",
+      "value": "\u20b95,005 Cr",
+      "context": "Operating profit rose 5.1% YoY."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Abneesh Roy (Nuvama Equities)",
+      "question": "How are you tackling raw material cost spikes in palm oil and cocoa?",
+      "answer": "We are calibrating pack sizes, driving supply chain efficiencies, and taking selective pricing actions."
+    }
+  ],
+  "risks": [
+    "Sharp spikes in agri-commodity prices (wheat, cocoa, vegetable oils)."
+  ]
+}

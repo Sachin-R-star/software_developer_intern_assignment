@@ -1,4 +1,5 @@
 import asyncio
+import json
 import os
 import sys
 import time
@@ -147,6 +148,19 @@ async def get_summary_markdown(symbol: str):
 async def list_recent_filings():
     """Returns recent corporate disclosures detected by the watchers."""
     return pipeline.recent_filings[:50]
+
+
+@app.get("/api/companies/master")
+async def get_master_directory():
+    """Returns the comprehensive NSE & BSE Equities Master Directory."""
+    master_file = root_dir / "src" / "data" / "nse_bse_master.json"
+    if master_file.exists():
+        try:
+            with open(master_file, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return list(TARGET_COMPANIES.values())
 
 
 @app.post("/api/backfill/{symbol}")

@@ -1,0 +1,61 @@
+{
+  "company": "Mahindra & Mahindra Limited",
+  "scrip_code": "500520",
+  "nse_symbol": "M&M",
+  "quarter": "Q2 FY25",
+  "call_date": "07-Nov-2024",
+  "source": "BSE",
+  "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/MM_07112024_Transcript.pdf",
+  "sector": "Automobile & Manufacturing",
+  "management_tone": "Bullish",
+  "sentiment_score": 0.62,
+  "audio_only": false,
+  "processing_time_sec": 2.85,
+  "raw_text_length": 84200,
+  "pages_count": 34,
+  "tldr": [
+    "Consolidated PAT grew 35% YoY to \u20b93,841 Cr with revenue up 10% to \u20b937,924 Cr.",
+    "Maintained #1 revenue market share in Indian SUV segment at 21.9% (+200 bps YoY).",
+    "Open booking backlog for SUVs stood at 178,000 units driven by Thar Roxx and Scorpio-N."
+  ],
+  "management_commentary": [
+    "Anish Shah (MD & CEO): All our growth gems and auto core engines are firing strongly, delivering ROE above our 18% threshold.",
+    "Rajesh Jejurikar (ED, Auto & Farm): Tractor market share rose to 42.5% supported by excellent monsoon and festive demand."
+  ],
+  "guidance": [
+    "Auto production capacity expansion to 64,000 units/month by end-FY25.",
+    "Launch of Born Electric EV vehicles (XEV and BE brands) starting early 2025."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Automotive",
+      "notes": "SUV volumes grew 18% YoY; operating margin reached 9.5%."
+    },
+    {
+      "segment": "Farm Equipment",
+      "notes": "Domestic tractor volume grew 5% YoY; EBIT margin healthy at 17.5%."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "SUV Market Share",
+      "value": "21.9%",
+      "context": "Revenue market share leader in India SUV space."
+    },
+    {
+      "metric": "Open Bookings",
+      "value": "178,000 units",
+      "context": "Strong order book led by Thar Roxx, XUV700, and Scorpio-N."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Jinesh Gandhi (Motilal Oswal)",
+      "question": "What is the initial customer response to the Thar Roxx?",
+      "answer": "Thar Roxx garnered over 1.76 lakh bookings within the first 60 minutes of opening."
+    }
+  ],
+  "risks": [
+    "Automotive inventory levels in the dealer channel following festive season."
+  ]
+}

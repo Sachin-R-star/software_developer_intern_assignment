@@ -1,0 +1,61 @@
+{
+  "company": "Bajaj Auto Limited",
+  "scrip_code": "532977",
+  "nse_symbol": "BAJAJ-AUTO",
+  "quarter": "Q2 FY25",
+  "call_date": "16-Oct-2024",
+  "source": "NSE",
+  "source_url": "https://nsearchives.nseindia.in/corporate/BAJAJAUTO_16102024_Transcript.pdf",
+  "sector": "Automobile & Manufacturing",
+  "management_tone": "Bullish",
+  "sentiment_score": 0.58,
+  "audio_only": false,
+  "processing_time_sec": 2.75,
+  "raw_text_length": 81000,
+  "pages_count": 33,
+  "tldr": [
+    "Revenue crossed \u20b913,127 Cr (+22% YoY) with EBITDA of \u20b92,653 Cr (20.2% margin).",
+    "Chetak electric scooter monthly sales surpassed 20,000 units, capturing #2 market position in India.",
+    "World's first CNG motorcycle 'Freedom 125' received exceptional market response."
+  ],
+  "management_commentary": [
+    "Rajiv Bajaj (MD): Our dual strategy of green mobility (Chetak EV & Freedom CNG) and premiumization with Triumph is unlocking unprecedented volume growth.",
+    "Dinesh Thapar (CFO): Export volumes grew 13% YoY, registering steady recovery across Latin America and Africa."
+  ],
+  "guidance": [
+    "Expanding Chetak network to 3,000 exclusive retail stores by Q4 FY25.",
+    "Triumph motorcycle sales target of 10,000 units/month globally."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Two-Wheelers Domestic",
+      "notes": "Pulsar and Freedom CNG drove 26% YoY domestic volume expansion."
+    },
+    {
+      "segment": "Commercial Vehicles (3W)",
+      "notes": "Maintained dominant 78% share in alternative fuel 3-wheelers."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "EBITDA Margin",
+      "value": "20.2%",
+      "context": "Industry-leading two-wheeler operating margin."
+    },
+    {
+      "metric": "Quarterly Revenue",
+      "value": "\u20b913,127 Cr",
+      "context": "All-time high revenue, up 22% YoY."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Gunjan Prithyani (Bank of America)",
+      "question": "Can you share the ramp-up schedule for the Freedom CNG motorcycle?",
+      "answer": "We are scaling production to 30,000 units per month to fulfill pending booking queues."
+    }
+  ],
+  "risks": [
+    "Currency devaluation in key export markets (Nigeria, Egypt)."
+  ]
+}

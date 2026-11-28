@@ -1,0 +1,61 @@
+{
+  "company": "Kotak Mahindra Bank Limited",
+  "scrip_code": "500247",
+  "nse_symbol": "KOTAKBANK",
+  "quarter": "Q2 FY25",
+  "call_date": "19-Oct-2024",
+  "source": "BSE",
+  "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/KOTAKBANK_19102024_Transcript.pdf",
+  "sector": "Banking & Financial Services",
+  "management_tone": "Optimistic",
+  "sentiment_score": 0.44,
+  "audio_only": false,
+  "processing_time_sec": 2.8,
+  "raw_text_length": 92100,
+  "pages_count": 37,
+  "tldr": [
+    "Standalone Net Profit for Q2 FY25 grew 5% YoY to \u20b93,344 Cr.",
+    "Net Interest Margin (NIM) stood at 4.91% among the highest in the private banking space.",
+    "Gross NPA remained healthy at 1.49% with Net NPA at 0.43%."
+  ],
+  "management_commentary": [
+    "Ashok Vaswani (MD & CEO): Customer franchise expansion continues with total customer base crossing 52 million.",
+    "Core deposits grew 16% YoY with CASA ratio standing strong at 43.6%."
+  ],
+  "guidance": [
+    "RBI embargo resolution remediation progressing on war-footing with third-party audit underway.",
+    "Advances growth expected to match or exceed industry benchmark of 14-15%."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Retail Lending",
+      "notes": "Mortgages and business loans recorded steady double-digit disbursements."
+    },
+    {
+      "segment": "Corporate & Commercial",
+      "notes": "Corporate book expanded 16% YoY on high-rated working capital facilities."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Net Interest Margin",
+      "value": "4.91%",
+      "context": "Best-in-class margin profile maintained across private banks."
+    },
+    {
+      "metric": "CASA Ratio",
+      "value": "43.6%",
+      "context": "Strong low-cost deposit franchise cushioning funding costs."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Nitin Aggarwal (Motilal Oswal)",
+      "question": "Could you provide an update on the RBI technology audit?",
+      "answer": "We have submitted the external audit report to RBI and are closely working with the regulator for full compliance."
+    }
+  ],
+  "risks": [
+    "Regulatory restrictions on digital onboarding of new credit card customers."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "company": "Titan Company Limited",
+  "scrip_code": "500114",
+  "nse_symbol": "TITAN",
+  "quarter": "Q2 FY25",
+  "call_date": "05-Nov-2024",
+  "source": "BSE",
+  "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/TITAN_05112024_Transcript.pdf",
+  "sector": "FMCG & Consumer",
+  "management_tone": "Bullish",
+  "sentiment_score": 0.53,
+  "audio_only": false,
+  "processing_time_sec": 2.75,
+  "raw_text_length": 86000,
+  "pages_count": 34,
+  "tldr": [
+    "Consolidated revenue grew 25.8% YoY to \u20b913,473 Cr led by outstanding festive jewelry demand.",
+    "Jewelry business (Tanishq, Mia, Zoya) domestic operations grew 26% YoY following custom duty reduction on gold.",
+    "Added 75 net new stores, expanding retail network to 3,171 stores across India and overseas."
+  ],
+  "management_commentary": [
+    "C.K. Venkataraman (MD): The government cut in customs duty on gold catalyzed remarkable consumer demand during the festive and wedding season.",
+    "Ashok Sonthalia (CFO): Normalizing for one-time customs duty inventory loss, core jewelry EBIT margin stood robust at 11.4%."
+  ],
+  "guidance": [
+    "Aiming to achieve 20%+ jewelry top-line growth in FY25.",
+    "International Tanishq expansion on track across North America and Gulf countries."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Jewelry (Tanishq)",
+      "notes": "Domestic buyer growth was 18%; gold coin sales surged 60%."
+    },
+    {
+      "segment": "Watches & Wearables",
+      "notes": "Grew 19% YoY led by Fastrack smartwatches and Titan premium analog."
+    },
+    {
+      "segment": "EyeCare & Emerging",
+      "notes": "Titan EyeCare achieved turnaround with 6% revenue growth."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Consolidated Revenue",
+      "value": "\u20b913,473 Cr",
+      "context": "Up 25.8% YoY on festive wedding demand."
+    },
+    {
+      "metric": "Retail Store Network",
+      "value": "3,171 Stores",
+      "context": "Expanded across 410+ cities in India and abroad."
+    }
+  ],
+  "notable_qa": [
+    {
+      "asked_by": "Manoj Menon (ICICI Securities)",
+      "question": "How did the custom duty cut on gold impact consumer buying behavior?",
+      "answer": "It brought significant gold demand from the unorganized sector into organized trusted retailers like Tanishq."
+    }
+  ],
+  "risks": [
+    "Gold price volatility impacting consumer purchasing decisions."
+  ]
+}

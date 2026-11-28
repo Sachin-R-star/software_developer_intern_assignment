@@ -44,87 +44,42 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 
-# Default 5-10 target companies across sectors for focus & backfill
-TARGET_COMPANIES = {
-    "INFY": {
-        "company": "Infosys Limited",
-        "scrip_code": "500209",
-        "nse_symbol": "INFY",
-        "sector": "Information Technology",
-    },
-    "TCS": {
-        "company": "Tata Consultancy Services Limited",
-        "scrip_code": "532540",
-        "nse_symbol": "TCS",
-        "sector": "Information Technology",
-    },
-    "WIPRO": {
-        "company": "Wipro Limited",
-        "scrip_code": "507685",
-        "nse_symbol": "WIPRO",
-        "sector": "Information Technology",
-    },
-    "ICICIBANK": {
-        "company": "ICICI Bank Limited",
-        "scrip_code": "532174",
-        "nse_symbol": "ICICIBANK",
-        "sector": "Banking & Financial Services",
-    },
-    "HDFCBANK": {
-        "company": "HDFC Bank Limited",
-        "scrip_code": "500180",
-        "nse_symbol": "HDFCBANK",
-        "sector": "Banking & Financial Services",
-    },
-    "SBIN": {
-        "company": "State Bank of India",
-        "scrip_code": "500112",
-        "nse_symbol": "SBIN",
-        "sector": "Banking & Financial Services",
-    },
-    "SUNPHARMA": {
-        "company": "Sun Pharmaceutical Industries Limited",
-        "scrip_code": "524715",
-        "nse_symbol": "SUNPHARMA",
-        "sector": "Pharmaceuticals & Healthcare",
-    },
-    "DRREDDY": {
-        "company": "Dr. Reddy's Laboratories Limited",
-        "scrip_code": "500124",
-        "nse_symbol": "DRREDDY",
-        "sector": "Pharmaceuticals & Healthcare",
-    },
-    "MARUTI": {
-        "company": "Maruti Suzuki India Limited",
-        "scrip_code": "532500",
-        "nse_symbol": "MARUTI",
-        "sector": "Automobile & Manufacturing",
-    },
-    "TATAMOTORS": {
-        "company": "Tata Motors Limited",
-        "scrip_code": "500570",
-        "nse_symbol": "TATAMOTORS",
-        "sector": "Automobile & Manufacturing",
-    },
-    "RELIANCE": {
-        "company": "Reliance Industries Limited",
-        "scrip_code": "500325",
-        "nse_symbol": "RELIANCE",
-        "sector": "Conglomerate & Energy",
-    },
-    "BHARTIARTL": {
-        "company": "Bharti Airtel Limited",
-        "scrip_code": "532454",
-        "nse_symbol": "BHARTIARTL",
-        "sector": "Telecommunications",
-    },
-    "LT": {
-        "company": "Larsen & Toubro Limited",
-        "scrip_code": "500510",
-        "nse_symbol": "LT",
-        "sector": "Infrastructure & Engineering",
-    },
-}
+# Master NSE & BSE Target Equities Directory
+MASTER_JSON_PATH = BASE_DIR / "src" / "data" / "nse_bse_master.json"
+TARGET_COMPANIES = {}
+if MASTER_JSON_PATH.exists():
+    try:
+        import json
+        with open(MASTER_JSON_PATH, "r", encoding="utf-8") as _mf:
+            for _item in json.load(_mf):
+                TARGET_COMPANIES[_item["nse_symbol"]] = {
+                    "company": _item["company"],
+                    "scrip_code": _item["scrip_code"],
+                    "nse_symbol": _item["nse_symbol"],
+                    "sector": _item["sector"],
+                    "isin": _item.get("isin", ""),
+                    "cap": _item.get("cap", "Large Cap")
+                }
+    except Exception as e:
+        pass
+
+# Fallback default definitions if master JSON is absent
+if not TARGET_COMPANIES:
+    TARGET_COMPANIES = {
+        "INFY": {"company": "Infosys Limited", "scrip_code": "500209", "nse_symbol": "INFY", "sector": "Information Technology"},
+        "TCS": {"company": "Tata Consultancy Services Limited", "scrip_code": "532540", "nse_symbol": "TCS", "sector": "Information Technology"},
+        "WIPRO": {"company": "Wipro Limited", "scrip_code": "507685", "nse_symbol": "WIPRO", "sector": "Information Technology"},
+        "ICICIBANK": {"company": "ICICI Bank Limited", "scrip_code": "532174", "nse_symbol": "ICICIBANK", "sector": "Banking & Financial Services"},
+        "HDFCBANK": {"company": "HDFC Bank Limited", "scrip_code": "500180", "nse_symbol": "HDFCBANK", "sector": "Banking & Financial Services"},
+        "SBIN": {"company": "State Bank of India", "scrip_code": "500112", "nse_symbol": "SBIN", "sector": "Banking & Financial Services"},
+        "SUNPHARMA": {"company": "Sun Pharmaceutical Industries Limited", "scrip_code": "524715", "nse_symbol": "SUNPHARMA", "sector": "Pharmaceuticals & Healthcare"},
+        "DRREDDY": {"company": "Dr. Reddy's Laboratories Limited", "scrip_code": "500124", "nse_symbol": "DRREDDY", "sector": "Pharmaceuticals & Healthcare"},
+        "MARUTI": {"company": "Maruti Suzuki India Limited", "scrip_code": "532500", "nse_symbol": "MARUTI", "sector": "Automobile & Manufacturing"},
+        "TATAMOTORS": {"company": "Tata Motors Limited", "scrip_code": "500570", "nse_symbol": "TATAMOTORS", "sector": "Automobile & Manufacturing"},
+        "RELIANCE": {"company": "Reliance Industries Limited", "scrip_code": "500325", "nse_symbol": "RELIANCE", "sector": "Conglomerate & Energy"},
+        "BHARTIARTL": {"company": "Bharti Airtel Limited", "scrip_code": "532454", "nse_symbol": "BHARTIARTL", "sector": "Telecommunications"},
+        "LT": {"company": "Larsen & Toubro Limited", "scrip_code": "500510", "nse_symbol": "LT", "sector": "Infrastructure & Engineering"},
+    }
 
 # NSE & BSE HTTP Headers
 NSE_HEADERS = {
